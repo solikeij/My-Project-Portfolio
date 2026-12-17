@@ -12,6 +12,7 @@
   const placeholderNote = document.querySelector('[data-placeholder-note]');
   const activeAnimations = new Map();
   let previousFocus = null;
+  let currentGallery = null;
 
   const motionAllowed = () => document.documentElement.classList.contains('motion-enabled') && !document.documentElement.classList.contains('motion-paused') && !document.hidden;
   function stopAnimation(element) {
@@ -46,6 +47,7 @@
   document.addEventListener('visibilitychange', () => { if (document.hidden) stopAnimations(); });
 
   const text = (value, fallback = '') => typeof value === 'string' && value.trim() ? value.trim() : fallback;
+  const statusSlug = value => text(value).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   const create = (tag, className, value) => {
     const element = document.createElement(tag);
     if (className) element.className = className;
@@ -70,19 +72,70 @@
     } catch { return null; }
   }
 
+  function applyOrientation(container, img) {
+    if (!img.naturalWidth || !img.naturalHeight) return;
+    const isPortrait = img.naturalHeight > img.naturalWidth * 1.05;
+    container.classList.toggle('is-portrait', isPortrait);
+    container.classList.toggle('is-landscape', !isPortrait);
+  }
+
+  const gallery = dialog.querySelector('[data-project-gallery]');
+  const galleryStage = gallery?.querySelector('.project-gallery-stage');
+  const galleryImage = gallery?.querySelector('[data-gallery-image]');
+  const caption = gallery?.querySelector('[data-gallery-caption]');
+  const captionHint = gallery?.querySelector('[data-gallery-hint]');
+  const thumbnails = gallery?.querySelector('[data-gallery-thumbnails]');
+  const prevButton = gallery?.querySelector('[data-gallery-prev]');
+  const nextButton = gallery?.querySelector('[data-gallery-next]');
+
+  if (galleryImage && galleryStage) {
+    galleryImage.addEventListener('load', () => applyOrientation(galleryStage, galleryImage));
+  }
+
+  function stepGallery(delta) {
+    if (!currentGallery || currentGallery.count <= 1) return;
+    const next = (currentGallery.index + delta + currentGallery.count) % currentGallery.count;
+    currentGallery.select(next);
+  }
+
+  prevButton?.addEventListener('click', () => stepGallery(-1));
+  nextButton?.addEventListener('click', () => stepGallery(1));
+
+  dialog.addEventListener('keydown', event => {
+    if (!dialog.open || !currentGallery || currentGallery.count <= 1) return;
+    if (event.altKey || event.ctrlKey || event.metaKey) return;
+    if (event.key === 'ArrowLeft') {
+      event.preventDefault();
+      stepGallery(-1);
+    } else if (event.key === 'ArrowRight') {
+      event.preventDefault();
+      stepGallery(1);
+    } else if (event.key === 'Home') {
+      event.preventDefault();
+      currentGallery.select(0);
+    } else if (event.key === 'End') {
+      event.preventDefault();
+      currentGallery.select(currentGallery.count - 1);
+    }
+  });
+
   function openProject(project, trigger) {
     previousFocus = trigger;
     const title = text(project.title, 'Untitled project');
     const category = text(project.category, 'Project');
     const placeholder = project.placeholder === true;
+    const statusText = placeholder ? 'Placeholder — details to be added' : text(project.status);
     dialog.querySelector('[data-dialog-category]').textContent = `${category.toUpperCase()} / PROJECT FILE`;
     dialog.querySelector('#project-dialog-title').textContent = title;
     dialog.querySelector('[data-dialog-summary]').textContent = text(project.summary, 'Project details are being added.');
     dialog.querySelector('[data-dialog-description]').textContent = text(project.description, placeholder ? 'This is an editable project placeholder. An overview of the project, its purpose, and the process will be added here.' : 'The project overview will be added here.');
     dialog.querySelector('[data-dialog-role]').textContent = text(project.role, 'Role to be added.');
     const status = dialog.querySelector('[data-dialog-status]');
-    status.hidden = !placeholder && !project.status;
-    status.textContent = placeholder ? 'Placeholder — details to be added' : text(project.status);
+    status.hidden = !placeholder && !statusText;
+    status.textContent = statusText;
+    const slug = placeholder ? 'placeholder' : statusSlug(statusText);
+    if (slug) status.dataset.status = slug;
+    else status.removeAttribute('data-status');
 
     const stack = dialog.querySelector('[data-dialog-stack]');
     const tools = Array.isArray(project.stack) ? project.stack.map(value => text(value)).filter(Boolean) : [];
@@ -105,35 +158,57 @@
     });
     links.hidden = !links.childElementCount;
     dialog.querySelector('[data-dialog-pending]').hidden = Boolean(links.childElementCount);
-    const gallery = dialog.querySelector('[data-project-gallery]');
-    const galleryImage = gallery.querySelector('[data-gallery-image]');
-    const caption = gallery.querySelector('[data-gallery-caption]');
-    const thumbnails = gallery.querySelector('[data-gallery-thumbnails]');
+
     const screenshots = (Array.isArray(project.screenshots) ? project.screenshots : [project.image]).map(safeImageUrl).filter(Boolean);
+    const hasMultiple = screenshots.length > 1;
     thumbnails.replaceChildren();
+    thumbnails.hidden = !hasMultiple;
+    if (prevButton) prevButton.hidden = !hasMultiple;
+    if (nextButton) nextButton.hidden = !hasMultiple;
+    if (captionHint) captionHint.hidden = !hasMultiple;
     gallery.hidden = !screenshots.length;
     galleryImage.removeAttribute('src');
-    function selectScreenshot(index) {
+    galleryStage?.classList.remove('is-portrait', 'is-landscape');
+    currentGallery = null;
+
+    function selectScreenshot(index, scrollThumb = true) {
+      if (!screenshots[index]) return;
       stopAnimation(galleryImage);
       galleryImage.src = screenshots[index];
       galleryImage.alt = `${title} — screenshot ${index + 1} of ${screenshots.length}`;
+      if (galleryImage.complete && galleryImage.naturalWidth) applyOrientation(galleryStage, galleryImage);
       caption.textContent = `SCREEN ${String(index + 1).padStart(2, '0')} / ${String(screenshots.length).padStart(2, '0')}`;
-      [...thumbnails.children].forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
-      animate(galleryImage, [{ opacity: .4 }, { opacity: 1 }], { duration: 250 });
+      [...thumbnails.children].forEach((button, i) => {
+        const active = i === index;
+        button.setAttribute('aria-pressed', String(active));
+        if (active && scrollThumb) {
+          button.scrollIntoView({ behavior: motionAllowed() ? 'smooth' : 'auto', inline: 'center', block: 'nearest' });
+        }
+      });
+      if (currentGallery) currentGallery.index = index;
+      animate(galleryImage, [{ opacity: .45 }, { opacity: 1 }], { duration: 220 });
     }
+
     screenshots.forEach((src, index) => {
       const button = create('button', 'project-thumbnail');
       button.type = 'button';
-      button.setAttribute('aria-label', `Show screenshot ${index + 1} of ${title}`);
+      button.setAttribute('aria-label', `Show screenshot ${index + 1} of ${screenshots.length} for ${title}`);
       const image = create('img', '');
       image.src = src;
       image.alt = '';
       image.loading = 'lazy';
+      image.decoding = 'async';
       button.append(image);
       button.addEventListener('click', () => selectScreenshot(index));
       thumbnails.append(button);
     });
-    if (screenshots.length) selectScreenshot(0);
+
+    if (screenshots.length) {
+      currentGallery = { index: 0, count: screenshots.length, select: selectScreenshot };
+      selectScreenshot(0, false);
+      thumbnails.scrollLeft = 0;
+    }
+
     dialog.showModal();
     document.body.classList.add('project-dialog-open');
     dialog.scrollTop = 0;
@@ -158,16 +233,30 @@
       image.alt = '';
       image.loading = 'lazy';
       image.decoding = 'async';
-      image.addEventListener('error', () => image.remove(), { once: true });
+      image.addEventListener('load', () => applyOrientation(visual, image));
+      image.addEventListener('error', () => {
+        image.remove();
+        visual.classList.remove('has-project-image', 'is-portrait', 'is-landscape');
+      }, { once: true });
       image.src = imageUrl;
       visual.append(image);
     }
+    const screenCount = Array.isArray(project.screenshots) ? project.screenshots.filter(Boolean).length : (imageUrl ? 1 : 0);
     visual.append(create('span', 'project-visual-label', project.placeholder === true ? 'PROJECT SLOT / CONTENT TO COME' : `${category.toUpperCase()} / ${String(index + 1).padStart(2, '0')}`));
+    if (screenCount > 1) {
+      visual.append(create('span', 'project-screen-count', `${screenCount} SCREENS`));
+    }
     const content = create('div', 'project-card-content');
     const topline = create('div', 'project-card-topline');
     topline.append(create('span', '', category.toUpperCase()));
-    if (project.placeholder === true) topline.append(create('span', 'project-placeholder', 'Placeholder'));
-    else if (project.status) topline.append(create('span', 'project-status', text(project.status)));
+    if (project.placeholder === true) {
+      topline.append(create('span', 'project-placeholder', 'Placeholder'));
+    } else if (project.status) {
+      const badge = create('span', 'project-status', text(project.status));
+      const slug = statusSlug(project.status);
+      if (slug) badge.dataset.status = slug;
+      topline.append(badge);
+    }
     const heading = create('h3', '', title);
     const summary = create('p', 'project-card-summary', text(project.summary, 'Project details are being added.'));
     const button = create('button', 'project-open');
@@ -179,6 +268,7 @@
     arrow.setAttribute('aria-hidden', 'true');
     button.append(arrow);
     button.addEventListener('click', () => openProject(project, button));
+    visual.addEventListener('click', () => openProject(project, button));
     card.addEventListener('focusin', () => stopAnimation(card));
     content.append(topline, heading, summary, button);
     card.append(visual, content);
@@ -215,8 +305,9 @@
     animate(button, [{ transform: 'translateY(2px)' }, { transform: 'translateY(0)' }], { duration: 220 });
   }));
   dialog.addEventListener('close', () => {
-    stopAnimation(dialog.querySelector('[data-gallery-image]'));
+    stopAnimation(galleryImage);
     stopAnimation(dialog.querySelector('.project-dialog-body'));
+    currentGallery = null;
     document.body.classList.remove('project-dialog-open');
     if (previousFocus?.isConnected) previousFocus.focus({ preventScroll: true });
     previousFocus = null;
