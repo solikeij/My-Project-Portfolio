@@ -1,0 +1,289 @@
+/* Custom industrial tactical reticle cursor matched to keij's hardware aesthetic. */
+html.custom-cursor-active,
+html.custom-cursor-active *,
+html.custom-cursor-active *::before,
+html.custom-cursor-active *::after {
+  cursor: none !important;
+}
+
+/* Static themed pointer fallback when MOTION OFF or reduced-motion is enabled. */
+html.custom-cursor-static {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M3 3h5v1.6H4.6V8H3V3zm13 0h5v5h-1.6V4.6H16V3zM3 16h1.6v3.4H8V21H3v-5zm16.4 0H21v5h-5v-1.6h3.4V16z' fill='%2372a7ff'/%3E%3Crect x='10.5' y='10.5' width='3' height='3' transform='rotate(45 12 12)' fill='%23f2f3ee' stroke='%23101114' stroke-width='0.9'/%3E%3C/svg%3E") 12 12, crosshair;
+}
+
+html.custom-cursor-static a,
+html.custom-cursor-static button:not(:disabled),
+html.custom-cursor-static [role='button'],
+html.custom-cursor-static .project-visual,
+html.custom-cursor-static .certificate-visual {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26'%3E%3Cpath d='M2 2h6v2H4v4H2V2zm16 0h6v6h-2V4h-4V2zM2 18h2v4h4v2H2v-6zm20 0h2v6h-6v-2h4v-4z' fill='%2372a7ff'/%3E%3Crect x='10.5' y='10.5' width='5' height='5' transform='rotate(45 13 13)' fill='%2372a7ff' stroke='%23101114' stroke-width='1.1'/%3E%3C/svg%3E") 13 13, pointer;
+}
+
+.keij-cursor {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  width: 100vw;
+  height: 100vh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: visible;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .18s ease-out;
+}
+
+.keij-cursor::backdrop {
+  display: none;
+  background: transparent;
+}
+
+.keij-cursor.is-visible {
+  opacity: 1;
+}
+
+/* Precision inner pip (zero-lag exact pointer position). */
+.cursor-core {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 8px;
+  height: 8px;
+  margin: -4px 0 0 -4px;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.cursor-core::before {
+  content: '';
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--white);
+  border: 1.5px solid #101114;
+  transform: rotate(45deg);
+  box-shadow: 0 0 10px #72a7ff99;
+  transition:
+    transform .22s var(--motion-ease),
+    background .2s ease,
+    border-color .2s ease,
+    width .2s ease,
+    height .2s ease;
+}
+
+/* Smooth trailing 4-corner hardware reticle frame. */
+.cursor-reticle {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 30px;
+  height: 30px;
+  margin: -15px 0 0 -15px;
+  pointer-events: none;
+  will-change: transform;
+  --reticle-size: 30px;
+  --reticle-color: #72a7ffc4;
+  transition:
+    width .28s var(--motion-ease),
+    height .28s var(--motion-ease),
+    margin .28s var(--motion-ease),
+    opacity .2s ease;
+}
+
+.cursor-corner {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border-color: var(--reticle-color);
+  border-style: solid;
+  transition: border-color .22s ease, width .24s var(--motion-ease), height .24s var(--motion-ease);
+}
+
+.cursor-corner.tl {
+  top: 0;
+  left: 0;
+  border-width: 1.75px 0 0 1.75px;
+}
+
+.cursor-corner.tr {
+  top: 0;
+  right: 0;
+  border-width: 1.75px 1.75px 0 0;
+}
+
+.cursor-corner.bl {
+  bottom: 0;
+  left: 0;
+  border-width: 0 0 1.75px 1.75px;
+}
+
+.cursor-corner.br {
+  bottom: 0;
+  right: 0;
+  border-width: 0 1.75px 1.75px 0;
+}
+
+.cursor-axis-x,
+.cursor-axis-y {
+  position: absolute;
+  background: #72a7ff55;
+  opacity: 0;
+  transition: opacity .22s ease;
+}
+
+.cursor-axis-x {
+  left: -4px;
+  right: -4px;
+  top: 50%;
+  height: 1px;
+  margin-top: -.5px;
+}
+
+.cursor-axis-y {
+  top: -4px;
+  bottom: -4px;
+  left: 50%;
+  width: 1px;
+  margin-left: -.5px;
+}
+
+/* Micro contextual Space Mono telemetry pill. */
+.cursor-tag {
+  position: fixed;
+  top: 22px;
+  left: 20px;
+  padding: 4px 7px;
+  border: 1px solid #72a7ff99;
+  border-radius: 3px;
+  background: #121722e8;
+  color: #dceaff;
+  font: 700 9px/1 var(--mono);
+  letter-spacing: .9px;
+  white-space: nowrap;
+  box-shadow: 0 4px 14px #00000080;
+  opacity: 0;
+  scale: .9;
+  transition: opacity .18s ease, scale .22s var(--motion-ease);
+  will-change: transform;
+}
+
+.cursor-tag.has-label {
+  opacity: 1;
+  scale: 1;
+}
+
+/* State: interactive links & buttons -> locked tactical square. */
+.keij-cursor[data-state='interactive'] .cursor-reticle {
+  width: 40px;
+  height: 40px;
+  margin: -20px 0 0 -20px;
+  --reticle-color: var(--blue);
+}
+
+.keij-cursor[data-state='interactive'] .cursor-corner {
+  width: 10px;
+  height: 10px;
+}
+
+.keij-cursor[data-state='interactive'] .cursor-core::before {
+  background: var(--blue);
+  transform: rotate(0deg) scale(1.15);
+  box-shadow: 0 0 14px #72a7ffdd;
+}
+
+/* State: cards & inspectable media -> wide target lock with hairline axes. */
+.keij-cursor[data-state='card'] .cursor-reticle,
+.keij-cursor[data-state='media'] .cursor-reticle {
+  width: 48px;
+  height: 48px;
+  margin: -24px 0 0 -24px;
+  --reticle-color: var(--white);
+}
+
+.keij-cursor[data-state='card'] .cursor-corner,
+.keij-cursor[data-state='media'] .cursor-corner {
+  width: 11px;
+  height: 11px;
+}
+
+.keij-cursor[data-state='card'] .cursor-axis-x,
+.keij-cursor[data-state='card'] .cursor-axis-y {
+  opacity: .7;
+}
+
+.keij-cursor[data-state='card'] .cursor-core::before,
+.keij-cursor[data-state='media'] .cursor-core::before {
+  background: var(--blue);
+  transform: rotate(45deg) scale(1.2);
+}
+
+/* State: text input -> vertical precision caret. */
+.keij-cursor[data-state='text'] .cursor-reticle {
+  width: 10px;
+  height: 24px;
+  margin: -12px 0 0 -5px;
+  --reticle-color: var(--blue);
+}
+
+.keij-cursor[data-state='text'] .cursor-core::before {
+  transform: scaleX(.35) scaleY(2);
+  border-width: 0;
+  background: var(--blue);
+}
+
+/* Pressed state: crisp mechanical lock-in snap. */
+.keij-cursor.is-pressed .cursor-reticle {
+  width: 24px;
+  height: 24px;
+  margin: -12px 0 0 -12px;
+  --reticle-color: #9dc2ff;
+}
+
+.keij-cursor.is-pressed .cursor-core::before {
+  transform: rotate(135deg) scale(.85);
+  background: #ffffff;
+}
+
+/* Click signal pulse ripple. */
+.cursor-pulses {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+
+.cursor-pulse {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 16px;
+  height: 16px;
+  margin: -8px 0 0 -8px;
+  border: 1.5px solid var(--blue);
+  border-radius: 2px;
+  pointer-events: none;
+  animation: cursor-signal-pulse .48s var(--motion-ease) forwards;
+}
+
+@keyframes cursor-signal-pulse {
+  0% {
+    opacity: .9;
+    scale: .7;
+    rotate: 0deg;
+  }
+  100% {
+    opacity: 0;
+    scale: 3.1;
+    rotate: 45deg;
+  }
+}
+
+/* Never show custom cursor overlay on coarse/touch pointers. */
+@media (hover: none), (pointer: coarse) {
+  .keij-cursor {
+    display: none !important;
+  }
+}

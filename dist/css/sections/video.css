@@ -1,0 +1,300 @@
+/* Work callout banner & Video editing showcase section. */
+.work-callout {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  padding: 37px 49px;
+  margin: 23px 0;
+  border: 1px solid #9dbfff;
+  border-radius: 12px;
+  background: #82b1ff;
+  color: #152744;
+}
+
+.work-callout > div,
+.work-callout > a {
+  z-index: 1;
+  position: relative;
+}
+
+.work-callout h2 {
+  font-size: 51px;
+}
+
+.work-callout h2 em {
+  color: #f3f4ef;
+}
+
+.work-callout .eyebrow {
+  font-size: 10px;
+  letter-spacing: .7px;
+}
+
+.work-callout p:last-child {
+  margin-top: 10px;
+  max-width: 420px;
+}
+
+.work-callout .button {
+  flex-shrink: 0;
+  margin: 0;
+  gap: 20px;
+}
+
+.callout-mark {
+  position: absolute;
+  right: 20%;
+  top: -46px;
+  font: 900 220px var(--display);
+  letter-spacing: -20px;
+  color: #477fd528;
+  transform: rotate(-12deg);
+  pointer-events: none;
+}
+
+.video-deck {
+  margin-top: 30px;
+}
+
+.video-main {
+  min-width: 0;
+}
+
+.video-screen {
+  position: relative;
+  background: #111820;
+  border: 1px solid #465364;
+  border-radius: 8px;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+}
+
+.video-screen video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #080c11;
+}
+
+.video-screen video[hidden],
+.video-empty[hidden],
+.media-message[hidden] {
+  display: none !important;
+}
+
+.video-empty {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  background:
+    repeating-linear-gradient(0deg, #90b7f203 0 1px, transparent 1px 5px),
+    radial-gradient(ellipse at center, #1d3550, #101923 75%);
+}
+
+.video-empty::after {
+  content: '';
+  position: absolute;
+  top: -40%;
+  bottom: -40%;
+  width: 30%;
+  left: -50%;
+  transform: skewX(-15deg);
+  background: linear-gradient(90deg, transparent, #c8e2ff08, transparent);
+  pointer-events: none;
+}
+
+.video-slate {
+  position: absolute;
+  top: 20px;
+  left: 23px;
+  font: 9px var(--mono);
+  letter-spacing: 2px;
+  color: #8aa1bb;
+}
+
+.film-mark {
+  color: #79a9ed;
+  font-size: 24px;
+  line-height: 1;
+  margin-bottom: 14px;
+  opacity: .55;
+}
+
+.video-empty p {
+  font: 800 clamp(27px, 3.4vw, 48px)/.95 var(--display);
+  color: #b8cbe6;
+  text-align: center;
+}
+
+.video-empty p em {
+  font-style: italic;
+  color: #6e91c5;
+}
+
+.video-slot-label {
+  position: absolute;
+  bottom: 19px;
+  right: 24px;
+  font: 9px var(--mono);
+  letter-spacing: 2px;
+  color: #809bbd;
+}
+
+.video-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding: 20px 0 12px;
+}
+
+.video-info .card-category {
+  color: #8799b3;
+  font-size: 10px;
+}
+
+.video-info h3 {
+  font: 700 27px var(--body);
+  margin: 4px 0 0;
+  letter-spacing: -.5px;
+}
+
+.video-status {
+  font: 9px var(--mono);
+  white-space: nowrap;
+  padding: 7px 9px;
+  border: 1px solid #5d74973b;
+  color: #94aed5;
+  border-radius: 3px;
+}
+
+.video-description {
+  color: #a7b2c2;
+  line-height: 1.7;
+  font-size: 16px;
+  max-width: 650px;
+}
+
+.media-message {
+  margin: 15px 0 0;
+  padding: 12px;
+  font-size: 15px;
+  color: #dae6f8;
+  background: #1b293e;
+  border-left: 2px solid var(--blue);
+}
+
+@media (max-width: 1100px) {
+  .work-callout {
+    padding-left: 34px;
+    padding-right: 34px;
+    align-items: flex-start;
+  }
+
+  .work-callout .button {
+    margin-top: 24px;
+  }
+}
+
+@media (max-width: 800px) {
+  .work-callout {
+    padding: 29px 25px;
+    flex-wrap: wrap;
+    gap: 0;
+  }
+
+  .work-callout .button {
+    margin-top: 20px;
+  }
+
+  .work-callout h2 {
+    font-size: 43px;
+  }
+
+  .video-empty p {
+    font-size: 42px;
+  }
+}
+
+@media (max-width: 540px) {
+  .work-callout {
+    margin-top: 19px;
+    padding: 25px 21px;
+    border-radius: 10px;
+  }
+
+  .work-callout h2 {
+    font-size: 42px;
+  }
+
+  .work-callout .eyebrow {
+    font-size: 8px;
+  }
+
+  .work-callout p:last-child {
+    font-size: 15px;
+  }
+
+  .callout-mark {
+    font-size: 160px;
+    right: 8px;
+    top: 48px;
+  }
+
+  .video-deck {
+    margin-top: 22px;
+  }
+
+  .video-empty p {
+    font-size: 31px;
+  }
+
+  .video-slate {
+    font-size: 7px;
+    top: 15px;
+    left: 19px;
+    letter-spacing: 1px;
+  }
+
+  .film-mark {
+    font-size: 16px;
+    margin-bottom: 9px;
+  }
+
+  .video-slot-label {
+    font-size: 7px;
+    right: 18px;
+    bottom: 14px;
+  }
+
+  .video-info {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .video-info h3 {
+    font-size: 23px;
+  }
+
+  .video-status {
+    font-size: 8px;
+    padding: 6px;
+  }
+
+  .video-info .card-category {
+    font-size: 8px;
+  }
+
+  .video-description {
+    font-size: 15px;
+  }
+}

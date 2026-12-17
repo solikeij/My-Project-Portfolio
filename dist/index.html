@@ -7,123 +7,529 @@
   <meta name="description" content="Step into the personal world of keij — King James De Matta. A space for ideas, experiments, and a different point of view.">
   <title>keij — King James De Matta</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2317191c'/%3E%3Cpath d='M15 12h10v23l17-16h13L36 37l20 16H41L25 40v13H15z' fill='%2369a5ff'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="motion.css">
-  <link rel="stylesheet" href="opening.css">
-  <link rel="stylesheet" href="portfolio.css">
-  <link rel="stylesheet" href="projects.css">
-  <script src="portfolio-data.js" defer></script>
-  <script src="opening.js" defer></script>
-  <script src="script.js" defer></script>
-  <script src="portfolio.js" defer></script>
-  <script src="projects.js" defer></script>
+
+  <link rel="stylesheet" href="css/main.css">
+
+  <!-- Core utilities -->
+  <script src="js/core/dom.js" defer></script>
+  <script src="js/core/url.js" defer></script>
+  <script src="js/core/storage.js" defer></script>
+  <script src="js/core/motion.js" defer></script>
+  <script src="js/core/dialog.js" defer></script>
+  <script src="js/core/pager.js" defer></script>
+
+  <!-- Editable portfolio & camera data -->
+  <script src="js/data/content.js" defer></script>
+  <script src="js/data/tools.js" defer></script>
+  <script src="js/data/camera-palettes.js" defer></script>
+
+  <!-- Feature modules -->
+  <script src="js/features/opening.js" defer></script>
+  <script src="js/features/cursor.js" defer></script>
+  <script src="js/features/navigation.js" defer></script>
+  <script src="js/features/hero.js" defer></script>
+  <script src="js/features/reveals.js" defer></script>
+  <script src="js/features/identity-cards.js" defer></script>
+  <script src="js/features/pixel-camera.js" defer></script>
+  <script src="js/features/video-showcase.js" defer></script>
+  <script src="js/features/toolkit.js" defer></script>
+  <script src="js/features/projects.js" defer></script>
+  <script src="js/features/certificates.js" defer></script>
+
+  <!-- Entry point -->
+  <script src="js/main.js" defer></script>
 </head>
 <body>
   <dialog class="opening-intro" aria-labelledby="opening-title">
     <h2 class="sr-only" id="opening-title">keij — King James De Matta</h2>
     <div class="opening-grid" aria-hidden="true"></div>
-    <div class="opening-top" aria-hidden="true"><span class="opening-emblem">↘</span><span>PERSONAL PORTFOLIO</span><span class="opening-edition">FAVORED / 524</span></div>
+    <div class="opening-top" aria-hidden="true">
+      <span class="opening-emblem">↘</span>
+      <span>PERSONAL PORTFOLIO</span>
+      <span class="opening-edition">FAVORED / 524</span>
+    </div>
     <div class="opening-center" aria-hidden="true">
       <span class="opening-cross">✳</span>
       <p class="opening-eyebrow">OH YOU'RE HERE!?</p>
-      <div class="opening-word"><span class="opening-letter">k</span><span class="opening-letter">e</span><span class="opening-letter">i</span><span class="opening-letter">j</span><span class="opening-dot">.</span></div>
-      <div class="opening-name"><span>King</span> <span>James</span> <span>De</span> <span>Matta</span></div>
+      <div class="opening-word">
+        <span class="opening-letter">k</span>
+        <span class="opening-letter">e</span>
+        <span class="opening-letter">i</span>
+        <span class="opening-letter">j</span>
+        <span class="opening-dot">.</span>
+      </div>
+      <div class="opening-name">
+        <span>King</span>
+        <span>James</span>
+        <span>De</span>
+        <span>Matta</span>
+      </div>
       <div class="opening-rule"><span></span></div>
       <p class="opening-caption">FEARFULLY AND WONDERFULLY MADE.</p>
     </div>
-    <div class="opening-bottom"><span aria-hidden="true">KEIJ — PERSONAL PORTFOLIO</span><button class="opening-skip" type="button">Skip intro <span aria-hidden="true">↗</span></button></div>
+    <div class="opening-bottom">
+      <span aria-hidden="true">KEIJ — PERSONAL PORTFOLIO</span>
+      <button class="opening-skip" type="button">
+        Skip intro <span aria-hidden="true">↗</span>
+      </button>
+    </div>
   </dialog>
+
   <a class="skip-link" href="#main">Skip to content</a>
   <div class="ambient" aria-hidden="true"></div>
+
   <div class="machine" id="top">
     <header class="header">
-      <a class="brand" href="#top" aria-label="keij home"><span class="brand-symbol" aria-hidden="true">↘</span><span class="brand-word">keij<span class="brand-period">.</span></span><span class="brand-caption">PERSONAL<br>PORTFOLIO</span></a>
-      <nav class="nav" aria-label="Main navigation"><a class="is-active" href="#top">Home<span class="nav-index">01</span></a><a href="#about">About<span class="nav-index">02</span></a><a href="#videos">Videos<span class="nav-index">03</span></a><a href="#stack">Stack<span class="nav-index">04</span></a><a href="#projects">Projects<span class="nav-index">05</span></a><a href="#certificates">Certificates<span class="nav-index">06</span></a></nav>
-      <button class="motion-control" type="button" aria-label="Animations" aria-pressed="true"><span class="equalizer" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="motion-label">MOTION ON</span><span class="power-light" aria-hidden="true"></span></button>
+      <a class="brand" href="#top" aria-label="keij home">
+        <span class="brand-symbol" aria-hidden="true">↘</span>
+        <span class="brand-word">keij<span class="brand-period">.</span></span>
+        <span class="brand-caption">PERSONAL<br>PORTFOLIO</span>
+      </a>
+
+      <nav class="nav" aria-label="Main navigation">
+        <a class="is-active" href="#top">Home<span class="nav-index">01</span></a>
+        <a href="#about">About<span class="nav-index">02</span></a>
+        <a href="#videos">Videos<span class="nav-index">03</span></a>
+        <a href="#stack">Stack<span class="nav-index">04</span></a>
+        <a href="#projects">Projects<span class="nav-index">05</span></a>
+        <a href="#certificates">Certificates<span class="nav-index">06</span></a>
+      </nav>
+
+      <button class="motion-control" type="button" aria-label="Animations" aria-pressed="true" data-cursor-label="MOTION">
+        <span class="equalizer" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span class="motion-label">MOTION ON</span>
+        <span class="power-light" aria-hidden="true"></span>
+      </button>
     </header>
 
     <main id="main">
+      <!-- 01 / HERO -->
       <section class="hero-housing" aria-labelledby="hero-title">
-        <div class="panel-top"><span class="panel-label"><span class="arrow-box" aria-hidden="true">↘</span>OH YOU'RE HERE!?</span><span class="panel-serial">KJ—524 <span class="serial-line"></span> HELLO GUYS!</span><div class="hardware-tab" aria-hidden="true"><i></i><i></i><i></i><span></span></div></div>
+        <div class="panel-top">
+          <span class="panel-label">
+            <span class="arrow-box" aria-hidden="true">↘</span>OH YOU'RE HERE!?
+          </span>
+          <span class="panel-serial">
+            KJ—524 <span class="serial-line"></span> HELLO GUYS!
+          </span>
+          <div class="hardware-tab" aria-hidden="true">
+            <i></i><i></i><i></i><span></span>
+          </div>
+        </div>
+
         <div class="hero" data-tilt>
           <div class="hero-pattern" aria-hidden="true"></div>
           <div class="signal-sweep" aria-hidden="true"></div>
-          <div class="hero-photo"><img src="assets/king-james.jpg" alt="King James De Matta wearing glasses and a black and white jacket" width="1536" height="2048" fetchpriority="high"><div class="photo-grain" aria-hidden="true"></div></div>
-          <span class="hero-outline" aria-hidden="true">KEIJ</span>
-          <div class="hero-content">
-            <p class="eyebrow hero-eyebrow"><span class="crosshair" aria-hidden="true">✳</span> A PERSONAL PORTFOLIO / VOL. 01</p>
-            <h1 id="hero-title" aria-label="keij."><span class="hero-word" data-word="keij" aria-hidden="true"><span class="letter-slot"><span class="logo-glyph">k</span></span><span class="letter-slot"><span class="logo-glyph">e</span></span><span class="letter-slot"><span class="logo-glyph">i</span></span><span class="letter-slot"><span class="logo-glyph">j</span></span></span><span class="hero-period" aria-hidden="true">.</span></h1>
-            <div class="nameplate"><span class="name-rule" aria-hidden="true"></span><p data-decode>KING JAMES DE MATTA</p></div>
-            <p class="hero-description"><span class="text-line"><span class="line-rise">Full-Stack &amp; Mobile Developer</span></span><span class="text-line"><span class="line-rise">Video Editor</span></span></p>
-            <a class="button button-light" href="#about"><span>STEP INSIDE</span><span class="button-arrow" aria-hidden="true">↗</span></a>
+          <div class="hero-photo">
+            <img src="assets/king-james.jpg" alt="King James De Matta wearing glasses and a black and white jacket" width="1536" height="2048" fetchpriority="high">
+            <div class="photo-grain" aria-hidden="true"></div>
           </div>
+          <span class="hero-outline" aria-hidden="true">KEIJ</span>
+
+          <div class="hero-content">
+            <p class="eyebrow hero-eyebrow">
+              <span class="crosshair" aria-hidden="true">✳</span> A PERSONAL PORTFOLIO / VOL. 01
+            </p>
+            <h1 id="hero-title" aria-label="keij.">
+              <span class="hero-word" data-word="keij" aria-hidden="true">
+                <span class="letter-slot"><span class="logo-glyph">k</span></span>
+                <span class="letter-slot"><span class="logo-glyph">e</span></span>
+                <span class="letter-slot"><span class="logo-glyph">i</span></span>
+                <span class="letter-slot"><span class="logo-glyph">j</span></span>
+              </span>
+              <span class="hero-period" aria-hidden="true">.</span>
+            </h1>
+            <div class="nameplate">
+              <span class="name-rule" aria-hidden="true"></span>
+              <p data-decode>KING JAMES DE MATTA</p>
+            </div>
+            <p class="hero-description">
+              <span class="text-line"><span class="line-rise">Full-Stack &amp; Mobile Developer</span></span>
+              <span class="text-line"><span class="line-rise">Video Editor</span></span>
+            </p>
+            <a class="button button-light" href="#about" data-cursor-label="ENTER">
+              <span>STEP INSIDE</span>
+              <span class="button-arrow" aria-hidden="true">↗</span>
+            </a>
+          </div>
+
           <div class="hero-side-label" aria-hidden="true">BUILDING PROJECTS WITH FAVOR</div>
-          <div class="hero-sticker" aria-hidden="true"><span>KNOW ABOUT ME.</span><strong>MORE<br>MYSELF.</strong><span class="sticker-bottom">KEIJ® <span>✳</span> FAVOR</span></div>
-          <div class="hero-bottom"><span>524 — KING JAMES E. DE MATTA</span><span class="hero-coordinate" aria-hidden="true">◉ &nbsp; I AM FAVORED.</span><span aria-hidden="true">↓</span></div>
+          <div class="hero-sticker" aria-hidden="true">
+            <span>KNOW ABOUT ME.</span>
+            <strong>MORE<br>MYSELF.</strong>
+            <span class="sticker-bottom">KEIJ® <span>✳</span> FAVOR</span>
+          </div>
+          <div class="hero-bottom">
+            <span>524 — KING JAMES E. DE MATTA</span>
+            <span class="hero-coordinate" aria-hidden="true">◉ &nbsp; I AM FAVORED.</span>
+            <span aria-hidden="true">↓</span>
+          </div>
         </div>
       </section>
 
-      <div class="divider" aria-hidden="true"><span class="perforation"></span><span class="divider-line"></span><span class="divider-text">SCROLL TO TUNE IN</span><span class="divider-line"></span><span class="perforation"></span></div>
-      <div class="frequency-strip" aria-hidden="true"><div class="frequency-track"><span class="frequency-copy"><span>KEIJ</span><i>✳</i><span>TECHSTACKS</span><i>✳</i><span>FAVORED / 524</span><i>✳</i><span>KING JAMES DE MATTA</span><i>✳</i></span><span class="frequency-copy"><span>KEIJ</span><i>✳</i><span>TECHSTACKS</span><i>✳</i><span>FAVORED / 524</span><i>✳</i><span>KING JAMES DE MATTA</span><i>✳</i></span></div></div>
+      <div class="divider" aria-hidden="true">
+        <span class="perforation"></span>
+        <span class="divider-line"></span>
+        <span class="divider-text">SCROLL TO TUNE IN</span>
+        <span class="divider-line"></span>
+        <span class="perforation"></span>
+      </div>
 
-      <section class="about-panel" id="about" aria-labelledby="about-title">
-        <span class="screw screw-tl" aria-hidden="true"></span><span class="screw screw-tr" aria-hidden="true"></span><span class="screw screw-bl" aria-hidden="true"></span><span class="screw screw-br" aria-hidden="true"></span>
-        <div class="section-heading reveal"><div><p class="eyebrow"><span class="tiny-square" aria-hidden="true"></span> BEHIND THE ALIAS / 02</p><h2 id="about-title"><span class="heading-word">A</span> <span class="heading-word">LITTLE</span> <span class="heading-word">MORE</span> <em class="heading-word">ME.</em></h2></div><span class="section-index" aria-hidden="true">(02)</span></div>
-        <div class="about-copy reveal"><p>Hi, I’m King James De Matta!<br>You can call me <strong>keij.</strong></p><p>I’m a third-year BSIT student in Information Technology. I build full-stack web apps, backend systems, and Kotlin/Flutter mobile applications, while also enjoying UI design, video editing, and cinematic visuals.</p></div>
-        <div class="about-badges reveal" aria-label="My skills and interests"><span>BSIT / 3RD YEAR</span><span class="is-role">FULL-STACK DEVELOPER</span><span class="is-role">BACKEND DEVELOPER</span><span class="is-role">MOBILE DEVELOPER</span><span class="is-role">FRONT-END DEVELOPMENT</span><span>WEB DESIGN</span><span>VIDEO EDITING</span><span>MUSICIAN</span><span>GAMER</span></div>
-
-        <div class="about-connect"><p class="eyebrow">FIND ME / SAY HELLO</p><nav class="social-links about-socials reveal" aria-label="Connect with me">
-        <a href="https://www.facebook.com/kingjames.dematta" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook"><img src="assets/icons/facebook.svg" width="25" height="25" alt=""></a>
-        <a href="https://www.instagram.com/solikeij/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram"><img src="assets/icons/instagram.svg" width="25" height="25" alt=""></a>
-        <a href="https://discord.com/users/749847105782153256" target="_blank" rel="noopener noreferrer" aria-label="Discord" title="Discord"><img src="assets/icons/discord.svg" width="25" height="25" alt=""></a>
-        <a href="https://github.com/solikeij" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub"><img src="assets/icons/github.svg" width="25" height="25" alt=""></a>
-        <a href="https://open.spotify.com/user/31viiplnpzgup5xnp3ryjijbtqgy" target="_blank" rel="noopener noreferrer" aria-label="Spotify" title="Spotify"><img src="assets/icons/spotify.svg" width="25" height="25" alt=""></a>
-        <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=kingjamesdematta24%40gmail.com" target="_blank" rel="noopener noreferrer" aria-label="Email King James in Gmail (opens in a new tab)" title="Compose in Gmail"><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg></a>
-      </nav><p class="email-contact"><span>EMAIL ME</span><a href="mailto:kingjamesdematta24@gmail.com" title="Open your default email app">kingjamesdematta24@gmail.com</a><small>Envelope opens Gmail · Address opens your email app</small></p></div>
-
-        <div class="identity-heading" id="identity"><span class="eyebrow">TWO SIDES. ONE IDENTITY.</span><span class="flip-hint">↶ &nbsp; TAP A CARD TO FLIP</span></div>
-        <div class="card-grid">
-          <button class="identity-card portrait-card reveal" type="button" aria-expanded="false" aria-label="Flip Behind the alias card" data-card="portrait"><span class="card-inner"><span class="card-face card-front"><span class="card-visual portrait-visual"><img src="assets/card-a%20photo.jfif" alt="" width="1536" height="2048" loading="lazy"><span class="photo-topline">THE PERSON &nbsp; / &nbsp; NO. 001<span>↗</span></span><span class="photo-caption">UNFILTERED.<br>UNMISTAKABLY ME.</span><span class="photo-stamp" aria-hidden="true">KJ<br>DM</span></span><span class="card-caption"><span><span class="card-category">SIDE A / THE HUMAN</span><strong>Behind the alias</strong></span><span class="round-arrow" aria-hidden="true">↗</span></span></span><span class="card-face card-back" aria-hidden="true"><span class="card-category">SIDE A / THE HUMAN</span><span class="back-title personal-title">THE PERSON<br><em>BEHIND KEIJ.</em></span><span class="personal-details"><span><span class="detail-label">NAME</span><span>King James E. De Matta</span></span><span><span class="detail-label">NICKNAME</span><span>keij</span></span><span><span class="detail-label">BIRTHDATE</span><span>May 24, 2006</span></span></span><span class="personal-motto"><span class="detail-label">MOTTO</span><span>&ldquo;All things work together for Good, for those who Love God&rdquo;</span></span><span class="back-bottom">KING JAMES DE MATTA <span>↶ FLIP BACK</span></span></span></span></button>
-
-          <button class="identity-card type-card reveal" type="button" aria-expanded="false" aria-label="Flip Beyond the screen card" data-card="identity"><span class="card-inner"><span class="card-face card-front"><span class="card-visual portrait-visual musician-visual"><img src="assets/card-b%20photo.jfif" alt="" width="2048" height="1363" loading="lazy"><span class="photo-topline">THE EXPRESSION &nbsp; / &nbsp; NO. 002<span>&#8599;</span></span><span class="photo-caption">A DIFFERENT<br>KIND OF RHYTHM.</span></span><span class="card-caption"><span><span class="card-category">SIDE B / THE EXPRESSION</span><strong>Beyond the screen</strong></span><span class="round-arrow" aria-hidden="true">↗</span></span></span><span class="card-face card-back" aria-hidden="true"><span class="card-category">SIDE B / THE EXPRESSION</span><span class="back-title">CODE.<br>CHORDS.<br><em>CREATIVITY.</em></span><span class="back-copy">Full-stack &amp; mobile developer, musician, and gamer.<br>From designing screens and backend APIs to playing guitar, I love finding different ways to create.</span><span class="interest-notes">FULL-STACK / MOBILE DEVELOPER / MUSICIAN / GAMER</span><span class="back-bottom">KEIJ / BLUE EDITION <span>↶ FLIP BACK</span></span></span></span></button>
+      <div class="frequency-strip" aria-hidden="true">
+        <div class="frequency-track">
+          <span class="frequency-copy">
+            <span>KEIJ</span><i>✳</i>
+            <span>TECHSTACKS</span><i>✳</i>
+            <span>FAVORED / 524</span><i>✳</i>
+            <span>KING JAMES DE MATTA</span><i>✳</i>
+          </span>
+          <span class="frequency-copy">
+            <span>KEIJ</span><i>✳</i>
+            <span>TECHSTACKS</span><i>✳</i>
+            <span>FAVORED / 524</span><i>✳</i>
+            <span>KING JAMES DE MATTA</span><i>✳</i>
+          </span>
         </div>
-        <div class="panel-footnote"><span class="mini-stripes" aria-hidden="true"></span><p>A WORK IN PROGRESS. JUST LIKE ME.</p><span>© <span data-year>2026</span></span></div>
+      </div>
+
+      <!-- 02 / ABOUT + PIXEL ART CAMERA -->
+      <section class="about-panel" id="about" aria-labelledby="about-title">
+        <span class="screw screw-tl" aria-hidden="true"></span>
+        <span class="screw screw-tr" aria-hidden="true"></span>
+        <span class="screw screw-bl" aria-hidden="true"></span>
+        <span class="screw screw-br" aria-hidden="true"></span>
+
+        <div class="section-heading reveal">
+          <div>
+            <p class="eyebrow"><span class="tiny-square" aria-hidden="true"></span> BEHIND THE ALIAS / 02</p>
+            <h2 id="about-title">
+              <span class="heading-word">A</span>
+              <span class="heading-word">LITTLE</span>
+              <span class="heading-word">MORE</span>
+              <em class="heading-word">ME.</em>
+            </h2>
+          </div>
+          <span class="section-index" aria-hidden="true">(02)</span>
+        </div>
+
+        <div class="about-copy reveal">
+          <p>Hi, I’m King James De Matta!<br>You can call me <strong>keij.</strong></p>
+          <p>I’m a third-year BSIT student in Information Technology. I build full-stack web apps, backend systems, and Kotlin/Flutter mobile applications, while also enjoying UI design, video editing, and cinematic visuals.</p>
+        </div>
+
+        <div class="about-badges reveal" aria-label="My skills and interests">
+          <span>BSIT / 3RD YEAR</span>
+          <span class="is-role">FULL-STACK DEVELOPER</span>
+          <span class="is-role">BACKEND DEVELOPER</span>
+          <span class="is-role">MOBILE DEVELOPER</span>
+          <span class="is-role">FRONT-END DEVELOPMENT</span>
+          <span>WEB DESIGN</span>
+          <span>VIDEO EDITING</span>
+          <span>MUSICIAN</span>
+          <span>GAMER</span>
+        </div>
+
+        <div class="about-studio">
+          <div class="about-studio-left">
+            <div class="about-connect">
+              <p class="eyebrow">FIND ME / SAY HELLO</p>
+              <nav class="social-links about-socials reveal" aria-label="Connect with me">
+                <a href="https://www.facebook.com/kingjames.dematta" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook">
+                  <img src="assets/icons/facebook.svg" width="25" height="25" alt="">
+                </a>
+                <a href="https://www.instagram.com/solikeij/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram">
+                  <img src="assets/icons/instagram.svg" width="25" height="25" alt="">
+                </a>
+                <a href="https://discord.com/users/749847105782153256" target="_blank" rel="noopener noreferrer" aria-label="Discord" title="Discord">
+                  <img src="assets/icons/discord.svg" width="25" height="25" alt="">
+                </a>
+                <a href="https://github.com/solikeij" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+                  <img src="assets/icons/github.svg" width="25" height="25" alt="">
+                </a>
+                <a href="https://open.spotify.com/user/31viiplnpzgup5xnp3ryjijbtqgy" target="_blank" rel="noopener noreferrer" aria-label="Spotify" title="Spotify">
+                  <img src="assets/icons/spotify.svg" width="25" height="25" alt="">
+                </a>
+                <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=kingjamesdematta24%40gmail.com" target="_blank" rel="noopener noreferrer" aria-label="Email King James in Gmail (opens in a new tab)" title="Compose in Gmail">
+                  <svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                    <rect x="3" y="5" width="18" height="14" rx="2"/>
+                    <path d="m3 6 9 7 9-7"/>
+                  </svg>
+                </a>
+              </nav>
+              <p class="email-contact">
+                <span>EMAIL ME</span>
+                <a href="mailto:kingjamesdematta24@gmail.com" title="Open your default email app">kingjamesdematta24@gmail.com</a>
+                <small>Envelope opens Gmail · Address opens your email app</small>
+              </p>
+            </div>
+
+            <div class="pixel-gallery reveal" data-pixel-gallery aria-label="Saved pixel camera snapshots">
+              <div class="pixel-gallery-head">
+                <span class="pixel-gallery-title">
+                  <span class="tiny-square" aria-hidden="true"></span>
+                  LOCAL ARCHIVE / PIXEL SHOTS
+                </span>
+                <span class="pixel-gallery-meta">
+                  <span data-cam-gallery-count>0 / 6 SAVED</span>
+                  <button class="cam-clear-btn" type="button" data-cam-clear-gallery hidden>CLEAR</button>
+                </span>
+              </div>
+              <div class="pixel-gallery-grid" data-cam-gallery-grid></div>
+            </div>
+          </div>
+
+          <div class="pixel-camera reveal" data-pixel-camera aria-label="Pixel art camera studio">
+            <div class="pixel-camera-head">
+              <span class="pixel-camera-title">
+                <span class="pixel-cam-led" data-cam-led aria-hidden="true"></span>
+                PIXEL CAM // 8-BIT STUDIO
+              </span>
+              <span class="pixel-camera-status" data-cam-status role="status" aria-live="polite">STANDBY // KEIJ BLUE</span>
+            </div>
+
+            <div class="pixel-camera-body">
+              <div class="pixel-camera-viewport">
+                <canvas id="pixel-cam-canvas" class="pixel-camera-canvas" width="128" height="80" aria-label="Pixel art camera preview"></canvas>
+                <video id="pixel-cam-video" playsinline muted hidden></video>
+                <div class="pixel-camera-scanlines" aria-hidden="true"></div>
+                <span class="frame-corner corner-tl" aria-hidden="true"></span>
+                <span class="frame-corner corner-tr" aria-hidden="true"></span>
+                <span class="frame-corner corner-bl" aria-hidden="true"></span>
+                <span class="frame-corner corner-br" aria-hidden="true"></span>
+                <div class="pixel-camera-flash" data-cam-flash aria-hidden="true"></div>
+
+                <div class="pixel-camera-standby" data-cam-standby>
+                  <p>PIXEL OPTICS READY<br>PICK A TONE · SNAP TO LOCAL STORAGE</p>
+                  <button class="pixel-cam-start-btn" type="button" data-cam-start data-cursor-label="CAM ON">
+                    <span>ENABLE CAMERA</span>
+                    <span aria-hidden="true">◉</span>
+                  </button>
+                </div>
+
+                <div class="pixel-camera-preview-bar" data-cam-preview-bar hidden>
+                  <span data-cam-preview-meta>SAVED SHOT</span>
+                  <div class="pixel-camera-preview-actions">
+                    <button class="cam-btn" type="button" data-cam-download-preview>SAVE PNG</button>
+                    <button class="cam-btn" type="button" data-cam-close-preview>BACK</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pixel-camera-tones" data-cam-tones role="group" aria-label="Pixel art color tones"></div>
+
+              <div class="pixel-camera-controls">
+                <button class="cam-btn" type="button" data-cam-power aria-pressed="false">START CAM</button>
+                <button class="cam-btn" type="button" data-cam-resolution>PX: FINE</button>
+                <button class="cam-btn" type="button" data-cam-mirror aria-pressed="true">MIRROR ON</button>
+                <button class="cam-btn" type="button" data-cam-upload>LOAD PHOTO</button>
+                <input id="pixel-cam-file" type="file" accept="image/*" hidden>
+                <button class="cam-btn cam-btn-snap" type="button" data-cam-capture data-cursor-label="SNAP ◉">SNAP &amp; SAVE</button>
+              </div>
+
+              <p class="pixel-camera-message" data-cam-message role="status" aria-live="polite" hidden></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="identity-heading" id="identity">
+          <span class="eyebrow">TWO SIDES. ONE IDENTITY.</span>
+          <span class="flip-hint">↶ &nbsp; TAP A CARD TO FLIP</span>
+        </div>
+
+        <div class="card-grid">
+          <button class="identity-card portrait-card reveal" type="button" aria-expanded="false" aria-label="Flip Behind the alias card" data-card="portrait">
+            <span class="card-inner">
+              <span class="card-face card-front">
+                <span class="card-visual portrait-visual">
+                  <img src="assets/card-a%20photo.jfif" alt="" width="1536" height="2048" loading="lazy">
+                  <span class="photo-topline">THE PERSON &nbsp; / &nbsp; NO. 001<span>↗</span></span>
+                  <span class="photo-caption">UNFILTERED.<br>UNMISTAKABLY ME.</span>
+                  <span class="photo-stamp" aria-hidden="true">KJ<br>DM</span>
+                </span>
+                <span class="card-caption">
+                  <span>
+                    <span class="card-category">SIDE A / THE HUMAN</span>
+                    <strong>Behind the alias</strong>
+                  </span>
+                  <span class="round-arrow" aria-hidden="true">↗</span>
+                </span>
+              </span>
+              <span class="card-face card-back" aria-hidden="true">
+                <span class="card-category">SIDE A / THE HUMAN</span>
+                <span class="back-title personal-title">THE PERSON<br><em>BEHIND KEIJ.</em></span>
+                <span class="personal-details">
+                  <span><span class="detail-label">NAME</span><span>King James E. De Matta</span></span>
+                  <span><span class="detail-label">NICKNAME</span><span>keij</span></span>
+                  <span><span class="detail-label">BIRTHDATE</span><span>May 24, 2006</span></span>
+                </span>
+                <span class="personal-motto">
+                  <span class="detail-label">MOTTO</span>
+                  <span>&ldquo;All things work together for Good, for those who Love God&rdquo;</span>
+                </span>
+                <span class="back-bottom">KING JAMES DE MATTA <span>↶ FLIP BACK</span></span>
+              </span>
+            </span>
+          </button>
+
+          <button class="identity-card type-card reveal" type="button" aria-expanded="false" aria-label="Flip Beyond the screen card" data-card="identity">
+            <span class="card-inner">
+              <span class="card-face card-front">
+                <span class="card-visual portrait-visual musician-visual">
+                  <img src="assets/card-b%20photo.jfif" alt="" width="2048" height="1363" loading="lazy">
+                  <span class="photo-topline">THE EXPRESSION &nbsp; / &nbsp; NO. 002<span>&#8599;</span></span>
+                  <span class="photo-caption">A DIFFERENT<br>KIND OF RHYTHM.</span>
+                </span>
+                <span class="card-caption">
+                  <span>
+                    <span class="card-category">SIDE B / THE EXPRESSION</span>
+                    <strong>Beyond the screen</strong>
+                  </span>
+                  <span class="round-arrow" aria-hidden="true">↗</span>
+                </span>
+              </span>
+              <span class="card-face card-back" aria-hidden="true">
+                <span class="card-category">SIDE B / THE EXPRESSION</span>
+                <span class="back-title">CODE.<br>CHORDS.<br><em>CREATIVITY.</em></span>
+                <span class="back-copy">Full-stack &amp; mobile developer, musician, and gamer.<br>From designing screens and backend APIs to playing guitar, I love finding different ways to create.</span>
+                <span class="interest-notes">FULL-STACK / MOBILE DEVELOPER / MUSICIAN / GAMER</span>
+                <span class="back-bottom">KEIJ / BLUE EDITION <span>↶ FLIP BACK</span></span>
+              </span>
+            </span>
+          </button>
+        </div>
+
+        <div class="panel-footnote">
+          <span class="mini-stripes" aria-hidden="true"></span>
+          <p>A WORK IN PROGRESS. JUST LIKE ME.</p>
+          <span>© <span data-year>2026</span></span>
+        </div>
       </section>
 
       <section class="work-callout reveal" aria-labelledby="work-title">
-        <div><p class="eyebrow">DESIGN IT. BUILD IT. MAKE IT MINE.</p><h2 id="work-title">IDEAS <em>AT WORK.</em></h2><p>Websites, applications, and the things I’m learning along the way.</p></div>
-        <a class="button button-light" href="#projects"><span>EXPLORE PROJECTS</span><span class="button-arrow" aria-hidden="true">↗</span></a>
+        <div>
+          <p class="eyebrow">DESIGN IT. BUILD IT. MAKE IT MINE.</p>
+          <h2 id="work-title">IDEAS <em>AT WORK.</em></h2>
+          <p>Websites, applications, and the things I’m learning along the way.</p>
+        </div>
+        <a class="button button-light" href="#projects" data-cursor-label="EXPLORE">
+          <span>EXPLORE PROJECTS</span>
+          <span class="button-arrow" aria-hidden="true">↗</span>
+        </a>
         <span class="callout-mark" aria-hidden="true">&lt;/&gt;</span>
       </section>
 
+      <!-- 03 / VIDEOS -->
       <section class="content-panel video-section" id="videos" aria-labelledby="videos-title">
-        <div class="section-heading reveal"><div><p class="eyebrow"><span class="tiny-square" aria-hidden="true"></span> VIDEO EDITING / 03</p><h2 id="videos-title"><span class="heading-word">FRAME</span> <span class="heading-word">BY</span> <em class="heading-word">FRAME.</em></h2></div><span class="section-index" aria-hidden="true">(03)</span></div>
-        <p class="section-description reveal">A little rhythm. A little color. A whole different feeling.<br>My space for video edits and cinematic visuals.</p>
+        <div class="section-heading reveal">
+          <div>
+            <p class="eyebrow"><span class="tiny-square" aria-hidden="true"></span> VIDEO EDITING / 03</p>
+            <h2 id="videos-title">
+              <span class="heading-word">FRAME</span>
+              <span class="heading-word">BY</span>
+              <em class="heading-word">FRAME.</em>
+            </h2>
+          </div>
+          <span class="section-index" aria-hidden="true">(03)</span>
+        </div>
+        <p class="section-description reveal">
+          A little rhythm. A little color. A whole different feeling.<br>
+          My space for video edits and cinematic visuals.
+        </p>
+
         <div class="video-deck reveal">
           <div class="video-main">
             <div class="video-screen" id="video-screen">
               <video id="portfolio-video" controls playsinline preload="metadata" aria-label="My Video Editing Portfolio" src="assets/video/My%20Video%20Editing%20Portfolio.mp4"></video>
-              <div class="video-empty" id="video-empty" hidden><span class="frame-corner corner-tl" aria-hidden="true"></span><span class="frame-corner corner-tr" aria-hidden="true"></span><span class="frame-corner corner-bl" aria-hidden="true"></span><span class="frame-corner corner-br" aria-hidden="true"></span><span class="video-slate" aria-hidden="true">KEIJ / MOTION PICTURES</span><span class="film-mark" aria-hidden="true">▶</span><p>FIRST FRAME.<br><em>COMING SOON.</em></p><span class="video-slot-label">VIDEO 01</span></div>
+              <div class="video-empty" id="video-empty" hidden>
+                <span class="frame-corner corner-tl" aria-hidden="true"></span>
+                <span class="frame-corner corner-tr" aria-hidden="true"></span>
+                <span class="frame-corner corner-bl" aria-hidden="true"></span>
+                <span class="frame-corner corner-br" aria-hidden="true"></span>
+                <span class="video-slate" aria-hidden="true">KEIJ / MOTION PICTURES</span>
+                <span class="film-mark" aria-hidden="true">▶</span>
+                <p>FIRST FRAME.<br><em>COMING SOON.</em></p>
+                <span class="video-slot-label">VIDEO 01</span>
+              </div>
             </div>
-            <div class="video-info"><div><span class="card-category" id="video-category">VIDEO EDITING / SHOWCASE</span><h3 id="video-title">My Video Editing Portfolio</h3></div><span class="video-status" id="video-status">PRESS PLAY</span></div>
-            <p class="video-description" id="video-description">A collection of my video edits and cinematic visuals. A little rhythm, a little color, and my way of telling a story.</p>
+
+            <div class="video-info">
+              <div>
+                <span class="card-category" id="video-category">VIDEO EDITING / SHOWCASE</span>
+                <h3 id="video-title">My Video Editing Portfolio</h3>
+              </div>
+              <span class="video-status" id="video-status">PRESS PLAY</span>
+            </div>
+            <p class="video-description" id="video-description">
+              A collection of my video edits and cinematic visuals. A little rhythm, a little color, and my way of telling a story.
+            </p>
             <p class="media-message" id="video-message" role="status" hidden></p>
           </div>
         </div>
       </section>
 
+      <!-- 04 / TECH STACK -->
       <section class="content-panel stack-section" id="stack" aria-labelledby="stack-title">
-        <div class="section-heading reveal"><div><p class="eyebrow"><span class="tiny-square" aria-hidden="true"></span> TECH STACK & TOOLS / 04</p><h2 id="stack-title"><span class="heading-word">MY</span> <em class="heading-word">TOOLKIT.</em></h2></div><span class="section-index" aria-hidden="true">(04)</span></div>
-        <div class="stack-intro reveal"><p class="section-description">From the first line of code to the final cut.<br>The technologies and tools in my creative process.</p><span class="stack-total"><strong data-tool-total>37</strong> TOOLS &amp; TECHNOLOGIES</span></div>
-        <div class="gallery-toolbar"><div class="gallery-filters" role="group" aria-label="Filter tools"><button type="button" data-tool-filter="all" aria-pressed="true">All tools <span data-tool-total>37</span></button><button type="button" data-tool-filter="development" aria-pressed="false">Development</button><button type="button" data-tool-filter="creative" aria-pressed="false">Creative &amp; workflow</button><button type="button" data-tool-filter="ai" aria-pressed="false">AI tools</button></div><span class="gallery-count" id="tool-count" role="status">37 tools</span></div>
+        <div class="section-heading reveal">
+          <div>
+            <p class="eyebrow"><span class="tiny-square" aria-hidden="true"></span> TECH STACK &amp; TOOLS / 04</p>
+            <h2 id="stack-title">
+              <span class="heading-word">MY</span>
+              <em class="heading-word">TOOLKIT.</em>
+            </h2>
+          </div>
+          <span class="section-index" aria-hidden="true">(04)</span>
+        </div>
+
+        <div class="stack-intro reveal">
+          <p class="section-description">
+            From the first line of code to the final cut.<br>
+            The technologies and tools in my creative process.
+          </p>
+          <span class="stack-total">
+            <strong data-tool-total>37</strong> TOOLS &amp; TECHNOLOGIES
+          </span>
+        </div>
+
+        <div class="gallery-toolbar">
+          <div class="gallery-filters" role="group" aria-label="Filter tools">
+            <button type="button" data-tool-filter="all" aria-pressed="true">All tools <span data-tool-total>37</span></button>
+            <button type="button" data-tool-filter="development" aria-pressed="false">Development</button>
+            <button type="button" data-tool-filter="creative" aria-pressed="false">Creative &amp; workflow</button>
+            <button type="button" data-tool-filter="ai" aria-pressed="false">AI tools</button>
+          </div>
+          <span class="gallery-count" id="tool-count" role="status">37 tools</span>
+        </div>
+
         <ul class="tech-grid" id="tech-grid" aria-label="Technologies and tools"></ul>
         <nav class="pager" id="tool-pager" aria-label="Toolkit pages" hidden></nav>
-        <noscript><p>Java, HTML, CSS, JavaScript, TypeScript, React, PHP, Laravel, Bootstrap, Tailwind, Vite, MySQL, C++, Kotlin, Flutter, C#, Git, GitHub, VS Code, Eclipse, Vercel, Replit, Docker, Roblox Studio, AWS Cloud Services, Figma, CapCut, Canva, Aseprite, Notion, Claude, ChatGPT, OpenCode, Gemini, Codex, Claude Code, and Antigravity.</p></noscript>
-        <div class="toolkit-footnote"><span class="mini-stripes" aria-hidden="true"></span><span>ALWAYS LEARNING. ALWAYS CREATING.</span></div>
+
+        <noscript>
+          <p>Java, HTML, CSS, JavaScript, TypeScript, React, PHP, Laravel, Bootstrap, Tailwind, Vite, MySQL, C++, Kotlin, Flutter, C#, Git, GitHub, VS Code, Eclipse, Vercel, Replit, Docker, Roblox Studio, AWS Cloud Services, Figma, CapCut, Canva, Aseprite, Notion, Claude, ChatGPT, OpenCode, Gemini, Codex, Claude Code, and Antigravity.</p>
+        </noscript>
+
+        <div class="toolkit-footnote">
+          <span class="mini-stripes" aria-hidden="true"></span>
+          <span>ALWAYS LEARNING. ALWAYS CREATING.</span>
+        </div>
       </section>
+
+      <!-- 05 / PROJECTS -->
       <section class="content-panel projects-section" id="projects" aria-labelledby="project-list-title">
-        <div class="section-heading reveal"><div><p class="eyebrow"><span class="tiny-square" aria-hidden="true"></span> THE WORK / 05</p><h2 id="project-list-title"><span class="heading-word">PROJECT</span> <em class="heading-word">FILES.</em></h2></div><span class="section-index" aria-hidden="true">(05)</span></div>
-        <p class="section-description reveal">Websites, applications, and visual experiments.<br>A space for the things I build and what I learn along the way.</p>
+        <div class="section-heading reveal">
+          <div>
+            <p class="eyebrow"><span class="tiny-square" aria-hidden="true"></span> THE WORK / 05</p>
+            <h2 id="project-list-title">
+              <span class="heading-word">PROJECT</span>
+              <em class="heading-word">FILES.</em>
+            </h2>
+          </div>
+          <span class="section-index" aria-hidden="true">(05)</span>
+        </div>
+        <p class="section-description reveal">
+          Websites, applications, and visual experiments.<br>
+          A space for the things I build and what I learn along the way.
+        </p>
+
         <div class="projects-toolbar">
           <div class="project-filters" role="group" aria-label="Filter projects by category">
             <button type="button" class="project-filter is-selected" data-filter="All" aria-pressed="true">All</button>
@@ -133,69 +539,227 @@
           </div>
           <p class="project-count" role="status" aria-live="polite" aria-atomic="true"></p>
         </div>
-        <p class="projects-placeholder-note" data-placeholder-note hidden><span aria-hidden="true">↳</span> Project details are being added. Items marked “Placeholder” are spaces for upcoming work.</p>
+
+        <p class="projects-placeholder-note" data-placeholder-note hidden>
+          <span aria-hidden="true">↳</span> Project details are being added. Items marked “Placeholder” are spaces for upcoming work.
+        </p>
+
         <div class="projects-grid" id="project-grid"></div>
         <nav class="pager" id="project-pager" aria-label="Project pages" hidden></nav>
         <p class="projects-empty" hidden>No projects in this category yet. Check back soon.</p>
-        <noscript><p class="projects-empty">Finished projects: Spotify-inspired Sign-Up and Instagram-inspired Screens (Flutter &amp; Dart); PennyLedger personal budget &amp; expense tracker; Where Did I Put It?, Campus Library, TaskNote, and MiniMart (Kotlin Android apps); and Student Records CRUD portal (PHP 8.3 &amp; MySQL 8). Enable JavaScript to view screenshot galleries and project links.</p></noscript>
-        <div class="projects-endnote"><span class="mini-stripes" aria-hidden="true"></span><p>GOOD THINGS TAKE TIME. KEEP CREATING.</p><span aria-hidden="true">✳</span></div>
+
+        <noscript>
+          <p class="projects-empty">Finished projects: Spotify-inspired Sign-Up and Instagram-inspired Screens (Flutter &amp; Dart); PennyLedger personal budget &amp; expense tracker; Where Did I Put It?, Campus Library, TaskNote, and MiniMart (Kotlin Android apps); and Student Records CRUD portal (PHP 8.3 &amp; MySQL 8). Enable JavaScript to view screenshot galleries and project links.</p>
+        </noscript>
+
+        <div class="projects-endnote">
+          <span class="mini-stripes" aria-hidden="true"></span>
+          <p>GOOD THINGS TAKE TIME. KEEP CREATING.</p>
+          <span aria-hidden="true">✳</span>
+        </div>
       </section>
 
+      <!-- 06 / CERTIFICATES -->
       <section class="content-panel certificates-section" id="certificates" aria-labelledby="certificates-title">
-        <span class="screw screw-tl" aria-hidden="true"></span><span class="screw screw-tr" aria-hidden="true"></span><span class="screw screw-bl" aria-hidden="true"></span><span class="screw screw-br" aria-hidden="true"></span>
-        <div class="section-heading reveal"><div><p class="eyebrow"><span class="tiny-square" aria-hidden="true"></span> CREDENTIALS / 06</p><h2 id="certificates-title"><span class="heading-word">EARNED</span> <em class="heading-word">CERTIFICATES.</em></h2></div><span class="section-index" aria-hidden="true">(06)</span></div>
-        <div class="certificates-intro reveal"><p class="section-description">Hands-on cloud labs, guided training, and verified milestones.<br>Click any credential to inspect the full-resolution certificate.</p><span class="stack-total"><strong data-certificate-total>2</strong> EARNED CREDENTIALS</span></div>
-        <div class="certificates-toolbar"><span>VERIFIED TRAINING &amp; LABS</span><span id="certificate-count" role="status">2 certificates</span></div>
+        <span class="screw screw-tl" aria-hidden="true"></span>
+        <span class="screw screw-tr" aria-hidden="true"></span>
+        <span class="screw screw-bl" aria-hidden="true"></span>
+        <span class="screw screw-br" aria-hidden="true"></span>
+
+        <div class="section-heading reveal">
+          <div>
+            <p class="eyebrow"><span class="tiny-square" aria-hidden="true"></span> CREDENTIALS / 06</p>
+            <h2 id="certificates-title">
+              <span class="heading-word">EARNED</span>
+              <em class="heading-word">CERTIFICATES.</em>
+            </h2>
+          </div>
+          <span class="section-index" aria-hidden="true">(06)</span>
+        </div>
+
+        <div class="certificates-intro reveal">
+          <p class="section-description">
+            Hands-on cloud labs, guided training, and verified milestones.<br>
+            Click any credential to inspect the full-resolution certificate.
+          </p>
+          <span class="stack-total">
+            <strong data-certificate-total>2</strong> EARNED CREDENTIALS
+          </span>
+        </div>
+
+        <div class="certificates-toolbar">
+          <span>VERIFIED TRAINING &amp; LABS</span>
+          <span id="certificate-count" role="status">2 certificates</span>
+        </div>
+
         <div class="certificates-grid" id="certificate-grid"></div>
         <nav class="pager" id="certificate-pager" aria-label="Certificate pages" hidden></nav>
         <p class="certificates-empty" hidden>No certificates added yet. Check back soon.</p>
-        <noscript><p class="certificates-empty">Certificates: Introduction to Amazon EC2 — AWS Training &amp; Certification (Completion Certificate, September 26, 2026); Skill Builder: Genesis — University of Cabuyao (Pamantasan ng Cabuyao) / AWS Student Builder Group – UC (Certificate of Participation, September 26, 2026). Enable JavaScript to view full-resolution certificates.</p></noscript>
-        <div class="toolkit-footnote"><span class="mini-stripes" aria-hidden="true"></span><span>ALWAYS LEARNING. CREDENTIALS ON FILE.</span></div>
+
+        <noscript>
+          <p class="certificates-empty">Certificates: Introduction to Amazon EC2 — AWS Training &amp; Certification (Completion Certificate, September 26, 2026); Skill Builder: Genesis — University of Cabuyao (Pamantasan ng Cabuyao) / AWS Student Builder Group – UC (Certificate of Participation, September 26, 2026). Enable JavaScript to view full-resolution certificates.</p>
+        </noscript>
+
+        <div class="toolkit-footnote">
+          <span class="mini-stripes" aria-hidden="true"></span>
+          <span>ALWAYS LEARNING. CREDENTIALS ON FILE.</span>
+        </div>
       </section>
     </main>
 
     <footer class="contact-footer" id="contact">
-      <div class="contact-heading reveal"><div><p class="eyebrow">GOOD THINGS START WITH A HELLO.</p><h2>LET’S <em>CONNECT.</em></h2></div><p>Into websites, good edits, or a great playlist?<br>Find me around the internet.</p></div>
+      <div class="contact-heading reveal">
+        <div>
+          <p class="eyebrow">GOOD THINGS START WITH A HELLO.</p>
+          <h2>LET’S <em>CONNECT.</em></h2>
+        </div>
+        <p>Into websites, good edits, or a great playlist?<br>Find me around the internet.</p>
+      </div>
+
       <nav class="social-links" aria-label="Social profiles">
-        <a href="https://www.facebook.com/kingjames.dematta" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook"><img src="assets/icons/facebook.svg" width="25" height="25" alt=""></a>
-        <a href="https://www.instagram.com/solikeij/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram"><img src="assets/icons/instagram.svg" width="25" height="25" alt=""></a>
-        <a href="https://discord.com/users/749847105782153256" target="_blank" rel="noopener noreferrer" aria-label="Discord" title="Discord"><img src="assets/icons/discord.svg" width="25" height="25" alt=""></a>
-        <a href="https://github.com/solikeij" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub"><img src="assets/icons/github.svg" width="25" height="25" alt=""></a>
-        <a href="https://open.spotify.com/user/31viiplnpzgup5xnp3ryjijbtqgy" target="_blank" rel="noopener noreferrer" aria-label="Spotify" title="Spotify"><img src="assets/icons/spotify.svg" width="25" height="25" alt=""></a>
-        <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=kingjamesdematta24%40gmail.com" target="_blank" rel="noopener noreferrer" aria-label="Email King James in Gmail (opens in a new tab)" title="Compose in Gmail"><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg></a>
+        <a href="https://www.facebook.com/kingjames.dematta" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook">
+          <img src="assets/icons/facebook.svg" width="25" height="25" alt="">
+        </a>
+        <a href="https://www.instagram.com/solikeij/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram">
+          <img src="assets/icons/instagram.svg" width="25" height="25" alt="">
+        </a>
+        <a href="https://discord.com/users/749847105782153256" target="_blank" rel="noopener noreferrer" aria-label="Discord" title="Discord">
+          <img src="assets/icons/discord.svg" width="25" height="25" alt="">
+        </a>
+        <a href="https://github.com/solikeij" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+          <img src="assets/icons/github.svg" width="25" height="25" alt="">
+        </a>
+        <a href="https://open.spotify.com/user/31viiplnpzgup5xnp3ryjijbtqgy" target="_blank" rel="noopener noreferrer" aria-label="Spotify" title="Spotify">
+          <img src="assets/icons/spotify.svg" width="25" height="25" alt="">
+        </a>
+        <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=kingjamesdematta24%40gmail.com" target="_blank" rel="noopener noreferrer" aria-label="Email King James in Gmail (opens in a new tab)" title="Compose in Gmail">
+          <svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+            <rect x="3" y="5" width="18" height="14" rx="2"/>
+            <path d="m3 6 9 7 9-7"/>
+          </svg>
+        </a>
       </nav>
-      <p class="email-contact"><span>EMAIL ME</span><a href="mailto:kingjamesdematta24@gmail.com" title="Open your default email app">kingjamesdematta24@gmail.com</a><small>Envelope opens Gmail · Address opens your email app</small></p>
-      <div class="contact-meta"><a class="brand footer-identity" href="#top" aria-label="Back to keij home"><span class="brand-symbol" aria-hidden="true">↘</span><span class="brand-word">keij<span class="brand-period">.</span></span><span class="brand-caption">PERSONAL<br>PORTFOLIO</span></a><span class="footer-copyright">© <span data-year>2026</span> KING JAMES DE MATTA</span><a class="back-top" href="#top" aria-label="Back to top">↑<span>BACK TO TOP</span></a></div>
-      <p class="footer-signoff">FEARFULLY AND WONDERFULLY MADE. <span>FAVORED / 524</span></p>
+
+      <p class="email-contact">
+        <span>EMAIL ME</span>
+        <a href="mailto:kingjamesdematta24@gmail.com" title="Open your default email app">kingjamesdematta24@gmail.com</a>
+        <small>Envelope opens Gmail · Address opens your email app</small>
+      </p>
+
+      <div class="contact-meta">
+        <a class="brand footer-identity" href="#top" aria-label="Back to keij home">
+          <span class="brand-symbol" aria-hidden="true">↘</span>
+          <span class="brand-word">keij<span class="brand-period">.</span></span>
+          <span class="brand-caption">PERSONAL<br>PORTFOLIO</span>
+        </a>
+        <span class="footer-copyright">© <span data-year>2026</span> KING JAMES DE MATTA</span>
+        <a class="back-top" href="#top" aria-label="Back to top" data-cursor-label="TOP ↑">
+          ↑<span>BACK TO TOP</span>
+        </a>
+      </div>
+
+      <p class="footer-signoff">
+        FEARFULLY AND WONDERFULLY MADE. <span>FAVORED / 524</span>
+      </p>
     </footer>
   </div>
-  <div class="outside-label" aria-hidden="true"><span>DESIGNED TO BE A LITTLE DIFFERENT.</span><span>END OF TRANSMISSION. ✳</span></div>
+
+  <div class="outside-label" aria-hidden="true">
+    <span>DESIGNED TO BE A LITTLE DIFFERENT.</span>
+    <span>END OF TRANSMISSION. ✳</span>
+  </div>
+
+  <!-- Project Details Modal -->
   <dialog class="project-dialog" aria-labelledby="project-dialog-title">
-    <div class="project-dialog-top"><span class="eyebrow" data-dialog-category>PROJECT FILE</span><form method="dialog"><button class="project-dialog-close" type="submit" aria-label="Close project details" autofocus><span aria-hidden="true">×</span></button></form></div>
+    <div class="project-dialog-top">
+      <span class="eyebrow" data-dialog-category>PROJECT FILE</span>
+      <form method="dialog">
+        <button class="project-dialog-close" type="submit" aria-label="Close project details" autofocus>
+          <span aria-hidden="true">×</span>
+        </button>
+      </form>
+    </div>
+
     <div class="project-dialog-body">
       <p class="project-dialog-status" data-dialog-status></p>
       <h2 id="project-dialog-title"></h2>
       <p class="project-dialog-summary" data-dialog-summary></p>
-      <div class="project-gallery" data-project-gallery hidden><figure><div class="project-gallery-stage"><button class="gallery-nav gallery-prev" type="button" data-gallery-prev aria-label="Previous screenshot" hidden><span aria-hidden="true">‹</span></button><img class="project-gallery-image" data-gallery-image alt=""><button class="gallery-nav gallery-next" type="button" data-gallery-next aria-label="Next screenshot" hidden><span aria-hidden="true">›</span></button></div><figcaption><span data-gallery-caption aria-live="polite"></span><span class="gallery-hint" data-gallery-hint hidden>USE ← / → KEYS</span></figcaption></figure><div class="project-thumbnails" data-gallery-thumbnails role="group" aria-label="Project screenshots"></div></div>
-      <div class="project-dialog-overview"><h3>Overview</h3><p data-dialog-description></p></div>
-      <div class="project-dialog-facts"><div><h3>My role</h3><p data-dialog-role></p></div><div><h3>Stack / tools</h3><ul class="project-stack" data-dialog-stack></ul></div></div>
+
+      <div class="project-gallery" data-project-gallery hidden>
+        <figure>
+          <div class="project-gallery-stage">
+            <button class="gallery-nav gallery-prev" type="button" data-gallery-prev aria-label="Previous screenshot" hidden>
+              <span aria-hidden="true">‹</span>
+            </button>
+            <img class="project-gallery-image" data-gallery-image alt="">
+            <button class="gallery-nav gallery-next" type="button" data-gallery-next aria-label="Next screenshot" hidden>
+              <span aria-hidden="true">›</span>
+            </button>
+          </div>
+          <figcaption>
+            <span data-gallery-caption aria-live="polite"></span>
+            <span class="gallery-hint" data-gallery-hint hidden>USE ← / → KEYS</span>
+          </figcaption>
+        </figure>
+        <div class="project-thumbnails" data-gallery-thumbnails role="group" aria-label="Project screenshots"></div>
+      </div>
+
+      <div class="project-dialog-overview">
+        <h3>Overview</h3>
+        <p data-dialog-description></p>
+      </div>
+
+      <div class="project-dialog-facts">
+        <div>
+          <h3>My role</h3>
+          <p data-dialog-role></p>
+        </div>
+        <div>
+          <h3>Stack / tools</h3>
+          <ul class="project-stack" data-dialog-stack></ul>
+        </div>
+      </div>
+
       <div class="project-dialog-links" data-dialog-links></div>
       <p class="project-dialog-pending" data-dialog-pending>Project links will appear here when available.</p>
     </div>
-    <div class="project-dialog-foot"><span>KEIJ / PROJECT FILE</span><span>FAVORED / 524 <span aria-hidden="true">✳</span></span></div>
+
+    <div class="project-dialog-foot">
+      <span>KEIJ / PROJECT FILE</span>
+      <span>FAVORED / 524 <span aria-hidden="true">✳</span></span>
+    </div>
   </dialog>
+
+  <!-- Certificate Lightbox Modal -->
   <dialog class="certificate-dialog" aria-labelledby="certificate-dialog-title">
-    <div class="certificate-dialog-top"><span class="eyebrow" data-cert-serial>CREDENTIAL / 01</span><form method="dialog"><button class="project-dialog-close" type="submit" aria-label="Close certificate preview" autofocus><span aria-hidden="true">×</span></button></form></div>
+    <div class="certificate-dialog-top">
+      <span class="eyebrow" data-cert-serial>CREDENTIAL / 01</span>
+      <form method="dialog">
+        <button class="project-dialog-close" type="submit" aria-label="Close certificate preview" autofocus>
+          <span aria-hidden="true">×</span>
+        </button>
+      </form>
+    </div>
+
     <div class="certificate-dialog-body">
-      <div class="certificate-dialog-stage" data-cert-stage><img data-cert-image alt=""></div>
+      <div class="certificate-dialog-stage" data-cert-stage>
+        <img data-cert-image alt="">
+      </div>
       <div class="certificate-dialog-meta">
-        <div class="certificate-dialog-badges"><span class="certificate-type" data-cert-type></span><span class="certificate-date" data-cert-date></span></div>
+        <div class="certificate-dialog-badges">
+          <span class="certificate-type" data-cert-type></span>
+          <span class="certificate-date" data-cert-date></span>
+        </div>
         <h2 id="certificate-dialog-title"></h2>
         <p class="certificate-dialog-issuer" data-cert-issuer></p>
         <p class="certificate-dialog-description" data-cert-description></p>
       </div>
     </div>
-    <div class="project-dialog-foot"><span>KEIJ / CREDENTIAL RECORD</span><span>FAVORED / 524 <span aria-hidden="true">✳</span></span></div>
+
+    <div class="project-dialog-foot">
+      <span>KEIJ / CREDENTIAL RECORD</span>
+      <span>FAVORED / 524 <span aria-hidden="true">✳</span></span>
+    </div>
   </dialog>
 </body>
 </html>

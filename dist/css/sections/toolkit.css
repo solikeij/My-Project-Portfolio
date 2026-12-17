@@ -1,0 +1,263 @@
+/* Tech Stack & Tools filterable gallery section. */
+.stack-intro {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.stack-total {
+  font: 9px var(--mono);
+  color: #8699b3;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  white-space: nowrap;
+}
+
+.stack-total strong {
+  color: #88b4f5;
+  font: 500 51px var(--display);
+}
+
+.gallery-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  border-top: 1px solid #454c55;
+  border-bottom: 1px solid #454c55;
+  margin-top: 25px;
+  padding: 15px 0;
+}
+
+.gallery-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.gallery-filters button {
+  border: 1px solid transparent;
+  background: transparent;
+  color: #a4b0c1;
+  border-radius: 4px;
+  padding: 9px 12px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.gallery-filters button:hover {
+  color: #f4f6fa;
+  background: #ffffff06;
+}
+
+.gallery-filters button[aria-pressed='true'] {
+  background: #7cacf515;
+  border-color: #7cacf55e;
+  color: #c4dbff;
+}
+
+.gallery-filters button span {
+  font: 10px var(--mono);
+  margin-left: 7px;
+  color: #91b3e7;
+}
+
+.gallery-count {
+  font: 10px var(--mono);
+  color: #929fb2;
+  white-space: nowrap;
+}
+
+.tech-grid {
+  list-style: none;
+  padding: 0;
+  margin: 20px 0 0;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.tech-tile {
+  min-width: 0;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 16px 15px 14px;
+  min-height: 118px;
+  border-radius: 7px;
+  background: linear-gradient(130deg, #303742, #272e38);
+  border: 1px solid #465367;
+  transition: transform .3s var(--motion-ease), border-color .3s, background .3s;
+}
+
+.tech-tile[hidden] {
+  display: none !important;
+}
+
+.tech-tile:hover {
+  transform: translateY(-4px);
+  border-color: #79a9f0;
+  background: linear-gradient(130deg, #344153, #293546);
+}
+
+.tech-icon {
+  position: relative;
+  height: 34px;
+  width: 36px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 12px;
+  transition: transform .35s var(--motion-ease);
+}
+
+.tech-icon img {
+  width: 31px;
+  height: 31px;
+  object-fit: contain;
+  position: absolute;
+  inset: 0;
+  margin: auto;
+}
+
+.tech-icon img.monochrome {
+  filter: brightness(0) invert(.9);
+}
+
+.tech-icon > span {
+  display: block;
+  color: #a8caff;
+  font: 700 18px var(--mono);
+}
+
+.tech-icon.has-icon > span {
+  visibility: hidden;
+}
+
+.tech-tile:hover .tech-icon {
+  transform: rotate(-6deg) scale(1.1);
+}
+
+.tech-name {
+  display: block;
+  font: 600 14.5px/1.25 var(--body);
+  color: #e7edf7;
+}
+
+.tech-type {
+  display: block;
+  color: #93a3b8;
+  font: 9.5px var(--mono);
+  margin-top: 4px;
+}
+
+@media (max-width: 1100px) {
+  .tech-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .tech-tile {
+    padding: 15px 14px 13px;
+    min-height: 114px;
+  }
+}
+
+@media (max-width: 800px) {
+  .stack-total {
+    display: none;
+  }
+
+  .tech-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .tech-tile {
+    min-height: 112px;
+    padding: 14px 13px;
+  }
+
+  .tech-name {
+    font-size: 14px;
+  }
+
+  .tech-type {
+    font-size: 9px;
+  }
+
+  .tech-icon {
+    margin-bottom: 11px;
+  }
+
+  .gallery-toolbar {
+    align-items: flex-start;
+  }
+
+  .gallery-count {
+    display: none;
+  }
+
+  .gallery-filters {
+    gap: 4px;
+  }
+
+  .gallery-filters button {
+    font-size: 13px;
+    padding: 8px 9px;
+  }
+}
+
+@media (max-width: 540px) {
+  .tech-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+    margin-top: 16px;
+  }
+
+  .tech-tile {
+    padding: 14px 13px;
+    min-height: 110px;
+  }
+
+  .tech-name {
+    font-size: 14.5px;
+  }
+
+  .tech-type {
+    font-size: 9.5px;
+  }
+
+  .tech-icon {
+    height: 30px;
+    width: 32px;
+    margin-bottom: 10px;
+  }
+
+  .tech-icon img {
+    width: 28px;
+    height: 28px;
+  }
+
+  .gallery-filters button {
+    font-size: 12px;
+    padding: 8px 9px;
+  }
+
+  .gallery-filters button span {
+    display: none;
+  }
+}
+
+@media (max-width: 360px) {
+  .gallery-filters {
+    gap: 3px;
+  }
+
+  .gallery-filters button {
+    font-size: 11px;
+    padding: 8px;
+  }
+}

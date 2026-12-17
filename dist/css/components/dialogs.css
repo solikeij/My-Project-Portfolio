@@ -1,0 +1,43 @@
+/* Shared dialog chrome used by project detail & certificate lightbox modals. */
+.project-dialog-close {
+  display: grid;
+  place-content: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid #66778f;
+  border-radius: 5px;
+  background: #2b3544;
+  color: var(--white);
+  font: 32px/1 var(--body);
+  transition: background .2s, color .2s;
+}
+
+.project-dialog-close:hover {
+  color: #142447;
+  background: var(--blue);
+}
+
+.project-dialog-foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  background: #1b2028;
+  border-top: 1px solid #475263;
+  padding: 15px 22px;
+  font: 9px var(--mono);
+  letter-spacing: .5px;
+  color: #aebed5;
+}
+
+.project-dialog-foot > span:last-child > span {
+  margin-left: 12px;
+  color: var(--blue);
+}
+
+@media (max-width: 540px) {
+  .project-dialog-foot {
+    font-size: 8px;
+    padding: 14px 15px;
+    gap: 10px;
+  }
+}

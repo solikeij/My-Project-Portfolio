@@ -1,0 +1,396 @@
+/* Elastic logo loop, signal sweep, frequency marquee, hover sheen, and reduced-motion states. */
+html:not(.motion-enabled) {
+  scroll-behavior: auto;
+}
+
+.motion-enabled .hero-word {
+  animation: logo-sway 4.88s ease-in-out infinite;
+}
+
+.motion-enabled .logo-glyph {
+  animation: letter-flex 4.88s ease-in-out infinite;
+  animation-delay: var(--letter-delay, 0s);
+}
+
+.motion-enabled .hero-word::after {
+  animation: signal-echo 7.6s linear infinite;
+}
+
+.motion-enabled .hero-period {
+  animation: period-breathe 4.88s ease-in-out infinite;
+}
+
+.motion-enabled .name-rule {
+  animation: rule-breathe 4.88s ease-in-out infinite;
+  transform-origin: left center;
+}
+
+.motion-enabled .signal-sweep {
+  animation: signal-scan 9s linear 1.4s infinite;
+}
+
+.motion-enabled .hero-photo img {
+  animation: portrait-drift 12s ease-in-out infinite;
+}
+
+.motion-enabled .hero-sticker {
+  animation: sticker-float 6.8s ease-in-out infinite;
+}
+
+.motion-enabled .sticker-bottom > span {
+  display: inline-block;
+  animation: star-turn 15s linear infinite;
+}
+
+.motion-enabled .power-light,
+.motion-enabled .hardware-tab > span {
+  animation: light-breathe 3.2s ease-in-out infinite;
+}
+
+.motion-enabled .equalizer i {
+  animation: meter-bounce .8s ease-in-out infinite alternate;
+}
+
+.motion-enabled .equalizer i:nth-child(2) {
+  animation-delay: -.32s;
+}
+
+.motion-enabled .equalizer i:nth-child(3) {
+  animation-delay: -.55s;
+}
+
+.motion-enabled .equalizer i:nth-child(4) {
+  animation-delay: -.16s;
+}
+
+/* Seamless decorative marquee strip. */
+.frequency-strip {
+  overflow: hidden;
+  border: 1px solid #4c5666;
+  background: #191d24;
+  color: var(--blue);
+  height: 42px;
+  margin: -2px 0 22px;
+  display: flex;
+  align-items: center;
+  border-radius: 4px;
+}
+
+.frequency-track {
+  display: flex;
+  width: max-content;
+  min-width: 200%;
+  flex-shrink: 0;
+}
+
+.frequency-copy {
+  display: flex;
+  flex: 1 0 auto;
+  justify-content: space-around;
+  align-items: center;
+  gap: 34px;
+  padding-right: 34px;
+  white-space: nowrap;
+  font: 700 15px var(--display);
+  letter-spacing: 2px;
+}
+
+.frequency-copy i {
+  font-size: 21px;
+  font-style: normal;
+  color: #b8ccea;
+}
+
+.motion-enabled .frequency-track {
+  animation: frequency-scroll 27s linear infinite;
+}
+
+.frequency-strip:hover .frequency-track {
+  animation-play-state: paused;
+}
+
+.motion-enabled .button:hover::after,
+.motion-enabled .button:focus-visible::after {
+  animation: button-sheen .7s var(--motion-ease);
+}
+
+.motion-enabled .identity-card:hover .card-front::after {
+  animation: button-sheen .9s var(--motion-ease);
+}
+
+.motion-enabled .type-star {
+  animation: star-turn 20s linear infinite;
+}
+
+.motion-enabled .video-empty::after {
+  animation: film-scan 7s ease-in-out infinite;
+}
+
+.reveal,
+.reveal:focus-within {
+  opacity: 1;
+}
+
+.reveal-ready .reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity .65s, transform .65s;
+}
+
+.reveal-ready .reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-ready .identity-card.is-visible {
+  transform: perspective(1200px) rotateX(var(--card-x, 0deg)) rotateY(var(--card-y, 0deg));
+  transition: opacity .65s, transform .25s;
+}
+
+@keyframes logo-sway {
+  0%, 100% {
+    transform: perspective(900px) rotateY(-3deg) rotateZ(-.45deg) skewX(-1.5deg) translateY(0);
+  }
+  30% {
+    transform: perspective(900px) rotateY(2deg) rotateZ(.55deg) skewX(1.5deg) translateY(-4px);
+  }
+  65% {
+    transform: perspective(900px) rotateY(-1deg) rotateZ(-.2deg) skewX(-.5deg) translateY(2px);
+  }
+}
+
+@keyframes letter-flex {
+  0%, 100% {
+    transform: translateY(0) scaleY(1) skewY(0);
+  }
+  32% {
+    transform: translateY(-.016em) scaleY(1.035) skewY(-.8deg);
+  }
+  64% {
+    transform: translateY(.012em) scaleY(.98) skewY(.6deg);
+  }
+}
+
+@keyframes signal-echo {
+  0%, 73%, 80%, 100% {
+    opacity: 0;
+    transform: translateX(0);
+  }
+  74%, 76% {
+    opacity: .38;
+    transform: translateX(-5px);
+  }
+  78% {
+    opacity: .18;
+    transform: translateX(3px);
+  }
+}
+
+@keyframes period-breathe {
+  0%, 100% {
+    transform: scale(1);
+  }
+  45% {
+    transform: translateY(-3px) scale(.88);
+  }
+}
+
+@keyframes rule-breathe {
+  0%, 100% {
+    transform: scaleX(1);
+  }
+  45% {
+    transform: scaleX(.6);
+  }
+}
+
+@keyframes signal-scan {
+  0% {
+    transform: translateX(-65%);
+    opacity: 0;
+  }
+  10%, 50% {
+    opacity: 1;
+  }
+  70%, 100% {
+    transform: translateX(65%);
+    opacity: 0;
+  }
+}
+
+@keyframes portrait-drift {
+  0%, 100% {
+    transform: scale(1.08) translate(0, 0);
+  }
+  50% {
+    transform: scale(1.105) translate(-.5%, .35%);
+  }
+}
+
+@keyframes sticker-float {
+  0%, 100% {
+    transform: rotate(8deg) translateY(0);
+  }
+  50% {
+    transform: rotate(5deg) translateY(-7px);
+  }
+}
+
+@keyframes star-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes light-breathe {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: .6;
+  }
+}
+
+@keyframes meter-bounce {
+  0% {
+    transform: scaleY(.2);
+  }
+  100% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes frequency-scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes button-sheen {
+  to {
+    transform: translateX(120%);
+  }
+}
+
+@keyframes film-scan {
+  0%, 20% {
+    transform: skewX(-15deg) translateX(0);
+  }
+  80%, 100% {
+    transform: skewX(-15deg) translateX(700%);
+  }
+}
+
+/* Hidden tab & reduced/paused motion safeguards. */
+.page-hidden *,
+.page-hidden *::after {
+  animation-play-state: paused !important;
+}
+
+.motion-paused {
+  scroll-behavior: auto;
+}
+
+.motion-paused *,
+.motion-paused *::before,
+.motion-paused *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+.motion-paused .hero-photo,
+.motion-paused .hero-word,
+.motion-paused .logo-glyph,
+.motion-paused .hero-period,
+.motion-paused .identity-card,
+.motion-paused .project-card:hover,
+.motion-paused .project-card:hover .project-art,
+.motion-paused .project-card:hover .project-image,
+.motion-paused .project-open:hover > span:last-child,
+.motion-paused .certificate-card:hover,
+.motion-paused .certificate-card:hover .certificate-image,
+.motion-paused .certificate-open:hover > span:last-child {
+  transform: none !important;
+}
+
+.motion-paused .reveal {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+.motion-paused .signal-sweep {
+  opacity: 0;
+}
+
+.motion-paused .equalizer i {
+  height: 12px;
+  transform: scaleY(.3);
+}
+
+.motion-paused .power-light {
+  box-shadow: none;
+  background: #7b8595;
+}
+
+.motion-paused .project-thumbnails {
+  scroll-behavior: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:not(.motion-enabled) {
+    scroll-behavior: auto;
+  }
+
+  html:not(.motion-enabled) *,
+  html:not(.motion-enabled) *::before,
+  html:not(.motion-enabled) *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  html:not(.motion-enabled) .hero-photo,
+  html:not(.motion-enabled) .project-card:hover,
+  html:not(.motion-enabled) .project-card:hover .project-art,
+  html:not(.motion-enabled) .project-card:hover .project-image,
+  html:not(.motion-enabled) .project-open:hover > span:last-child,
+  html:not(.motion-enabled) .certificate-card:hover,
+  html:not(.motion-enabled) .certificate-card:hover .certificate-image,
+  html:not(.motion-enabled) .certificate-open:hover > span:last-child {
+    transform: none !important;
+  }
+
+  html:not(.motion-enabled) .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  html:not(.motion-enabled) .project-thumbnails {
+    scroll-behavior: auto;
+  }
+}
+
+@media (max-width: 800px) {
+  .frequency-copy {
+    font-size: 13px;
+    gap: 23px;
+    padding-right: 23px;
+    letter-spacing: 1px;
+  }
+}
+
+@media (max-width: 540px) {
+  .frequency-strip {
+    height: 35px;
+    margin-bottom: 17px;
+  }
+
+  .frequency-copy {
+    font-size: 12px;
+    gap: 20px;
+    padding-right: 20px;
+  }
+
+  .frequency-copy i {
+    font-size: 17px;
+  }
+}
