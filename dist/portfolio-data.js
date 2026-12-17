@@ -57,9 +57,9 @@ window.keijContent = {
     },
     {
       id: 'project-04', title: 'Where Did I Put It?', category: 'Application', status: 'Finished',
-      summary: 'A mobile personal item-logging and zone tracker app for recording belongings with photos, tags, and found status.',
-      description: 'Where Did I Put It? is a mobile item-logging and zone tracker designed to log belongings in seconds without barcodes or clutter. Users can capture item photos, organize entries by custom zones and tags, inspect a zone map view, filter collections by zone or spot, and switch items between logged and found status.',
-      role: 'Mobile app UI & development', stack: ['Android', 'Material 3', 'Mobile UI'], image: 'assets/WhereDidIPutIt-app-Prjct4/ss1.jfif',
+      summary: 'A Kotlin mobile item-logging and zone tracker app for recording belongings with photos, tags, and found status.',
+      description: 'Where Did I Put It? is a Kotlin Android item-logging and zone tracker built to log belongings in seconds without barcodes or clutter. Users can capture item photos, organize entries by custom zones and tags, inspect a zone map view, filter collections by zone or spot, and switch items between logged and found status.',
+      role: 'Kotlin & Android development', stack: ['Kotlin', 'Android', 'Material 3'], image: 'assets/WhereDidIPutIt-app-Prjct4/ss1.jfif',
       screenshots: [
         'assets/WhereDidIPutIt-app-Prjct4/ss1.jfif',
         'assets/WhereDidIPutIt-app-Prjct4/ss2.jfif',
@@ -74,9 +74,9 @@ window.keijContent = {
     },
     {
       id: 'project-05', title: 'Campus Library', category: 'Application', status: 'Finished',
-      summary: 'A mobile school library catalog app with title, author, and ISBN search, category filters, and copy availability tracking.',
-      description: 'Campus Library is a dark-themed mobile catalog app for managing school library books. It features search by title, author, or ISBN-13, horizontal category filter chips, on-shelf copy availability badges, borrow and return controls with borrower tracking, and forms for adding or editing catalog entries.',
-      role: 'Mobile app UI & development', stack: ['Android', 'Material 3', 'CRUD'], image: 'assets/smallcampuslibrarylist-app-prjct5/ss1.jfif',
+      summary: 'A Kotlin mobile school library catalog app with title, author, and ISBN search, category filters, and copy availability tracking.',
+      description: 'Campus Library is a dark-themed Kotlin Android catalog app for managing school library books. It features search by title, author, or ISBN-13, horizontal category filter chips, on-shelf copy availability badges, borrow and return controls with borrower tracking, and forms for adding or editing catalog entries.',
+      role: 'Kotlin & Android development', stack: ['Kotlin', 'Android', 'Material 3', 'CRUD'], image: 'assets/smallcampuslibrarylist-app-prjct5/ss1.jfif',
       screenshots: [
         'assets/smallcampuslibrarylist-app-prjct5/ss1.jfif',
         'assets/smallcampuslibrarylist-app-prjct5/ss2.jfif',
@@ -86,9 +86,9 @@ window.keijContent = {
     },
     {
       id: 'project-06', title: 'TaskNote', category: 'Application', status: 'Finished',
-      summary: 'A mobile task and notes app with cloud sync status, offline access, to-do counters, and quick task management.',
-      description: 'TaskNote is a focused mobile task and notes application built for daily checklists. It displays to-do and completed counters alongside a cloud sync indicator, saves tasks to the server for offline access on the device, and supports quick task creation with optional notes and one-tap deletion.',
-      role: 'Mobile app UI & development', stack: ['Android', 'Cloud Sync', 'Offline Storage'], image: 'assets/smallTaskNote-app-prjct5/ss1.jfif',
+      summary: 'A Kotlin mobile task and notes app with cloud sync status, offline access, to-do counters, and quick task management.',
+      description: 'TaskNote is a focused Kotlin Android task and notes application built for daily checklists. It displays to-do and completed counters alongside a cloud sync indicator, saves tasks to the server for offline access on the device, and supports quick task creation with optional notes and one-tap deletion.',
+      role: 'Kotlin & Android development', stack: ['Kotlin', 'Android', 'Cloud Sync', 'Offline Storage'], image: 'assets/smallTaskNote-app-prjct5/ss1.jfif',
       screenshots: [
         'assets/smallTaskNote-app-prjct5/ss1.jfif',
         'assets/smallTaskNote-app-prjct5/ss2.jfif',
@@ -97,9 +97,9 @@ window.keijContent = {
     },
     {
       id: 'project-07', title: 'MiniMart', category: 'Application', status: 'Finished',
-      summary: 'A mobile grocery and mini-mart shopping list app with product search, quantity steppers, and a live checkout bar.',
-      description: 'MiniMart is a clean mobile grocery and mini-mart ordering interface. Users can search available products, adjust quantities with tactile plus and minus steppers, and track item counts and live Philippine Peso order totals in a persistent checkout bar.',
-      role: 'Mobile app UI & development', stack: ['Android', 'Material 3', 'Mobile UI'], image: 'assets/smallMinimartlist-app-prjct6/ss1.jfif',
+      summary: 'A Kotlin mobile grocery and mini-mart shopping list app with product search, quantity steppers, and a live checkout bar.',
+      description: 'MiniMart is a clean Kotlin Android grocery and mini-mart ordering interface. Users can search available products, adjust quantities with tactile plus and minus steppers, and track item counts and live Philippine Peso order totals in a persistent checkout bar.',
+      role: 'Kotlin & Android development', stack: ['Kotlin', 'Android', 'Material 3'], image: 'assets/smallMinimartlist-app-prjct6/ss1.jfif',
       screenshots: [
         'assets/smallMinimartlist-app-prjct6/ss1.jfif',
       ],
@@ -115,7 +115,7 @@ window.keijContent = {
         'assets/studentrecordscrud-prjct7/ss2.PNG',
         'assets/studentrecordscrud-prjct7/ss3.PNG',
       ],
-      liveUrl: '', repoUrl: '', placeholder: false,
+      liveUrl: '', repoUrl: 'https://github.com/solikeij/student-records-crud', placeholder: false,
     },
   ],
   certificates: [

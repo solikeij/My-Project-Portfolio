@@ -10,9 +10,15 @@
   const count = document.querySelector('.project-count');
   const empty = document.querySelector('.projects-empty');
   const placeholderNote = document.querySelector('[data-placeholder-note]');
+  const projectPager = document.querySelector('#project-pager');
+  const projectsSection = document.querySelector('#projects');
+  const PROJECT_PAGE_SIZE = 6;
   const activeAnimations = new Map();
   let previousFocus = null;
   let currentGallery = null;
+  let activeCategory = 'All';
+  let currentPage = 1;
+  let showAllProjects = false;
 
   const motionAllowed = () => document.documentElement.classList.contains('motion-enabled') && !document.documentElement.classList.contains('motion-paused') && !document.hidden;
   function stopAnimation(element) {
@@ -41,7 +47,7 @@
     animate(card, [
       { opacity: .45, transform: 'translateY(14px)' },
       { opacity: 1, transform: 'translateY(0)' },
-    ], { delay: Math.min(index, 5) * 55 });
+    ], { delay: Math.min(index, 5) * 48 });
   }
   document.addEventListener('keij:motionchange', event => { if (!event.detail.enabled) stopAnimations(); });
   document.addEventListener('visibilitychange', () => { if (document.hidden) stopAnimations(); });
@@ -77,6 +83,13 @@
     const isPortrait = img.naturalHeight > img.naturalWidth * 1.05;
     container.classList.toggle('is-portrait', isPortrait);
     container.classList.toggle('is-landscape', !isPortrait);
+  }
+
+  function keepSectionInView() {
+    if (!projectsSection) return;
+    if (projectsSection.getBoundingClientRect().top < 0) {
+      projectsSection.scrollIntoView({ behavior: motionAllowed() ? 'smooth' : 'auto', block: 'start' });
+    }
   }
 
   const gallery = dialog.querySelector('[data-project-gallery]');
@@ -218,6 +231,22 @@
     ], { duration: 340 });
   }
 
+  // Sync live counts inside category filter pills.
+  const categoryCounts = projects.reduce((acc, project) => {
+    const cat = text(project.category, 'Project');
+    acc[cat] = (acc[cat] || 0) + 1;
+    return acc;
+  }, { All: projects.length });
+  filters.forEach(button => {
+    const key = button.dataset.filter;
+    let badge = button.querySelector('.filter-count');
+    if (!badge) {
+      badge = create('span', 'filter-count');
+      button.append(badge);
+    }
+    badge.textContent = String(categoryCounts[key] || 0);
+  });
+
   const cards = projects.map((project, index) => {
     const title = text(project.title, `Project ${index + 1}`);
     const category = text(project.category, 'Project');
@@ -259,6 +288,12 @@
     }
     const heading = create('h3', '', title);
     const summary = create('p', 'project-card-summary', text(project.summary, 'Project details are being added.'));
+    const stackPreview = Array.isArray(project.stack) ? project.stack.map(value => text(value)).filter(Boolean).slice(0, 3) : [];
+    const stackRow = stackPreview.length ? create('ul', 'project-card-tags') : null;
+    if (stackRow) {
+      stackRow.setAttribute('aria-label', 'Key technologies');
+      stackPreview.forEach(item => stackRow.append(create('li', '', item)));
+    }
     const button = create('button', 'project-open');
     button.type = 'button';
     button.setAttribute('aria-label', `View details for ${title}`);
@@ -270,38 +305,121 @@
     button.addEventListener('click', () => openProject(project, button));
     visual.addEventListener('click', () => openProject(project, button));
     card.addEventListener('focusin', () => stopAnimation(card));
-    content.append(topline, heading, summary, button);
+    if (stackRow) content.append(topline, heading, summary, stackRow, button);
+    else content.append(topline, heading, summary, button);
     card.append(visual, content);
     return card;
   });
   grid.replaceChildren(...cards);
 
-  function filterProjects(category, animateChange = false) {
-    let visible = 0;
+  function renderProjectPager(total) {
+    if (!projectPager) return;
+    const pages = Math.max(1, Math.ceil(total / PROJECT_PAGE_SIZE));
+    if (total <= PROJECT_PAGE_SIZE) {
+      projectPager.hidden = true;
+      projectPager.replaceChildren();
+      return;
+    }
+    projectPager.hidden = false;
+    const start = showAllProjects ? 1 : (currentPage - 1) * PROJECT_PAGE_SIZE + 1;
+    const end = showAllProjects ? total : Math.min(currentPage * PROJECT_PAGE_SIZE, total);
+
+    const status = create('span', 'pager-status', showAllProjects ? `SHOWING ALL ${total} PROJECTS` : `SHOWING ${start}–${end} OF ${total} PROJECTS`);
+    const controls = create('div', 'pager-controls');
+
+    if (!showAllProjects) {
+      const prev = create('button', 'pager-btn', '‹ PREV');
+      prev.type = 'button';
+      prev.disabled = currentPage <= 1;
+      prev.setAttribute('aria-label', 'Previous page of projects');
+      prev.addEventListener('click', () => {
+        currentPage -= 1;
+        renderProjects(true);
+        keepSectionInView();
+      });
+      controls.append(prev);
+
+      for (let i = 1; i <= pages; i += 1) {
+        const num = create('button', 'pager-btn pager-num', String(i).padStart(2, '0'));
+        num.type = 'button';
+        num.setAttribute('aria-label', `Page ${i} of ${pages}`);
+        if (i === currentPage) num.setAttribute('aria-current', 'page');
+        num.addEventListener('click', () => {
+          if (i === currentPage) return;
+          currentPage = i;
+          renderProjects(true);
+          keepSectionInView();
+        });
+        controls.append(num);
+      }
+
+      const next = create('button', 'pager-btn', 'NEXT ›');
+      next.type = 'button';
+      next.disabled = currentPage >= pages;
+      next.setAttribute('aria-label', 'Next page of projects');
+      next.addEventListener('click', () => {
+        currentPage += 1;
+        renderProjects(true);
+        keepSectionInView();
+      });
+      controls.append(next);
+    }
+
+    const toggle = create('button', 'pager-btn pager-toggle', showAllProjects ? 'PAGINATE' : `VIEW ALL (${total})`);
+    toggle.type = 'button';
+    toggle.addEventListener('click', () => {
+      showAllProjects = !showAllProjects;
+      currentPage = 1;
+      renderProjects(true);
+      if (!showAllProjects) keepSectionInView();
+    });
+    controls.append(toggle);
+    projectPager.replaceChildren(status, controls);
+  }
+
+  function renderProjects(animateChange = false) {
+    const matching = [];
     let visiblePlaceholders = 0;
     cards.forEach((card, index) => {
       stopAnimation(card);
-      const show = category === 'All' || card.dataset.category === category;
-      card.hidden = !show;
-      if (show) {
-        if (animateChange) enterCard(card, visible);
-        visible += 1;
+      if (activeCategory === 'All' || card.dataset.category === activeCategory) {
+        matching.push(card);
         if (projects[index].placeholder === true) visiblePlaceholders += 1;
       }
     });
+    const pages = Math.max(1, Math.ceil(matching.length / PROJECT_PAGE_SIZE));
+    if (currentPage > pages) currentPage = pages;
+    const start = showAllProjects ? 0 : (currentPage - 1) * PROJECT_PAGE_SIZE;
+    const end = showAllProjects ? matching.length : start + PROJECT_PAGE_SIZE;
+    const visibleSet = new Set(matching.slice(start, end));
+
+    let shownIndex = 0;
+    cards.forEach(card => {
+      const show = visibleSet.has(card);
+      card.hidden = !show;
+      if (show && animateChange) enterCard(card, shownIndex++);
+    });
+
     filters.forEach(button => {
-      const selected = button.dataset.filter === category;
+      const selected = button.dataset.filter === activeCategory;
       button.classList.toggle('is-selected', selected);
       button.setAttribute('aria-pressed', String(selected));
     });
-    count.textContent = `${visible} ${visible === 1 ? 'item' : 'items'}${visiblePlaceholders ? ` / ${visiblePlaceholders} ${visiblePlaceholders === 1 ? 'placeholder' : 'placeholders'}` : ''}`;
-    empty.hidden = visible > 0;
+
+    const total = matching.length;
+    const pageSuffix = !showAllProjects && pages > 1 ? ` · page ${currentPage}/${pages}` : '';
+    count.textContent = `${total} ${total === 1 ? 'item' : 'items'}${pageSuffix}${visiblePlaceholders ? ` / ${visiblePlaceholders} ${visiblePlaceholders === 1 ? 'placeholder' : 'placeholders'}` : ''}`;
+    empty.hidden = total > 0;
     placeholderNote.hidden = visiblePlaceholders === 0;
+    renderProjectPager(total);
   }
 
   filters.forEach(button => button.addEventListener('click', () => {
     if (button.getAttribute('aria-pressed') === 'true') return;
-    filterProjects(button.dataset.filter, true);
+    activeCategory = button.dataset.filter;
+    currentPage = 1;
+    showAllProjects = false;
+    renderProjects(true);
     animate(button, [{ transform: 'translateY(2px)' }, { transform: 'translateY(0)' }], { duration: 220 });
   }));
   dialog.addEventListener('close', () => {
@@ -322,7 +440,7 @@
     if (pointerStartedOutside && event.target === dialog && isOutsideDialog(event)) dialog.close();
     pointerStartedOutside = false;
   });
-  filterProjects('All');
+  renderProjects(false);
   if ('IntersectionObserver' in window) {
     const observer = new IntersectionObserver(entries => {
       if (!entries.some(entry => entry.isIntersecting)) return;

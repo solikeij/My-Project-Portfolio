@@ -1,9 +1,11 @@
 /* Project gallery and details within the shared homepage content panel. */
 .projects-toolbar{margin-top:26px;border-top:1px solid #53565c;border-bottom:1px solid #53565c;padding:15px 0;display:flex;justify-content:space-between;align-items:center;gap:20px}
 .project-filters{display:flex;gap:8px;flex-wrap:wrap}
-.project-filter{border:1px solid #515761;border-radius:3px;background:#282b30;padding:10px 17px;font:11px var(--mono);transition:background .2s,color .2s,border-color .2s;min-height:42px}
+.project-filter{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid #515761;border-radius:3px;background:#282b30;padding:9px 15px;font:11px var(--mono);transition:background .2s,color .2s,border-color .2s;min-height:40px}
+.project-filter .filter-count{font-size:10px;opacity:.75}
 .project-filter:hover{border-color:var(--blue);color:var(--blue)}
 .project-filter.is-selected{background:var(--blue);color:#122546;border-color:var(--blue)}
+.project-filter.is-selected .filter-count{opacity:.85}
 .project-count{font:10px var(--mono);color:#b6beca;text-align:right}
 .projects-placeholder-note{display:flex;align-items:flex-start;gap:10px;color:#bbc2cd;font-size:13px;line-height:1.5;margin:21px 0}
 .projects-placeholder-note>span{color:var(--blue);font:20px var(--mono);line-height:1.15}
@@ -30,12 +32,14 @@
 .project-card:nth-child(3n + 3) .project-visual-number{color:#263e6266;-webkit-text-stroke:1px #e2ecfb66}
 .project-card:hover .project-art{transform:rotate(0deg) translateY(-4px)}
 .project-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.project-card-content{display:flex;flex-direction:column;flex:1;padding:21px 19px 18px}
+.project-card-content{display:flex;flex-direction:column;flex:1;padding:18px 18px 16px}
 .project-card-topline{display:flex;align-items:center;justify-content:space-between;gap:10px;font:10px var(--mono);color:var(--blue);letter-spacing:.5px}
 .project-placeholder{font-size:9px;letter-spacing:0;color:#d2d7de;border:1px solid #5c626b;padding:3px 5px}
-.project-card h3{font:700 30px/1.04 var(--display);letter-spacing:-.3px;margin:16px 0 12px;overflow-wrap:anywhere}
-.project-card-summary{color:#bbc0c9;font-size:15px;line-height:1.6;flex:1;overflow-wrap:anywhere}
-.project-open{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;margin-top:22px;padding:14px 0 2px;background:none;border:0;border-top:1px solid #444a54;font:700 11px var(--mono);text-align:left}
+.project-card h3{font:700 28px/1.06 var(--display);letter-spacing:-.3px;margin:13px 0 9px;overflow-wrap:anywhere}
+.project-card-summary{color:#bbc0c9;font-size:14.5px;line-height:1.58;flex:1;overflow-wrap:anywhere}
+.project-card-tags{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:13px 0 0}
+.project-card-tags li{font:9.5px var(--mono);color:#c2d4ef;background:#283447;border:1px solid #415575;border-radius:3px;padding:3px 7px}
+.project-open{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;margin-top:16px;padding:12px 0 2px;background:none;border:0;border-top:1px solid #444a54;font:700 11px var(--mono);text-align:left}
 .project-open>span:last-child{display:grid;place-content:center;width:32px;height:32px;background:var(--blue);color:#162b4c;border-radius:3px;font:24px var(--body);transition:transform .2s}
 .project-open:hover{color:var(--blue)}
 .project-open:hover>span:last-child{transform:translate(2px,-2px)}
@@ -70,7 +74,7 @@ body.project-dialog-open{overflow:hidden}
 .project-dialog-foot>span:last-child>span{margin-left:12px;color:var(--blue)}
 
 /* Supplied project screenshots: preserve the whole interface across portrait and landscape screens. */
-.project-card:nth-child(n) .project-visual.has-project-image { height: 270px; min-height: 0; aspect-ratio: auto; background: radial-gradient(circle at 50% 45%, #192434, #0e131b 78%); }
+.project-card:nth-child(n) .project-visual.has-project-image { height: 228px; min-height: 0; aspect-ratio: auto; background: radial-gradient(circle at 50% 45%, #192434, #0e131b 78%); }
 .has-project-image .project-art, .has-project-image .project-visual-number { display: none; }
 .has-project-image .project-image { object-fit: contain; padding: 44px 12px 14px; transition: transform .45s var(--motion-ease); filter: drop-shadow(0 8px 18px #00000080); }
 .project-visual.has-project-image.is-portrait .project-image { padding: 46px 24px 14px; }

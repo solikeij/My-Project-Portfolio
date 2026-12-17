@@ -11,11 +11,77 @@
   function enter(element, index = 0) {
     if (!motionAllowed() || !element?.animate || element.contains(document.activeElement)) return;
     const animation = element.animate([
-      { opacity: 0, transform: 'translateY(13px)' },
+      { opacity: 0, transform: 'translateY(12px)' },
       { opacity: 1, transform: 'translateY(0)' },
-    ], { duration: 450, delay: Math.min(index, 8) * 35, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'both' });
+    ], { duration: 400, delay: Math.min(index, 8) * 28, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'both' });
     active.add(animation);
     animation.finished.then(() => { active.delete(animation); animation.cancel(); }, () => active.delete(animation));
+  }
+
+  function renderPager(container, { total, page, pageSize, showAll, label, onPage, onToggleAll }) {
+    if (!container) return;
+    const pages = Math.max(1, Math.ceil(total / pageSize));
+    if (total <= pageSize) {
+      container.hidden = true;
+      container.replaceChildren();
+      return;
+    }
+    container.hidden = false;
+    const start = showAll ? 1 : (page - 1) * pageSize + 1;
+    const end = showAll ? total : Math.min(page * pageSize, total);
+
+    const status = document.createElement('span');
+    status.className = 'pager-status';
+    status.textContent = showAll ? `SHOWING ALL ${total} ${label}` : `SHOWING ${start}–${end} OF ${total} ${label}`;
+
+    const controls = document.createElement('div');
+    controls.className = 'pager-controls';
+
+    if (!showAll) {
+      const prev = document.createElement('button');
+      prev.type = 'button';
+      prev.className = 'pager-btn';
+      prev.textContent = '‹ PREV';
+      prev.disabled = page <= 1;
+      prev.setAttribute('aria-label', `Previous page of ${label.toLowerCase()}`);
+      prev.addEventListener('click', () => onPage(page - 1));
+      controls.append(prev);
+
+      for (let i = 1; i <= pages; i += 1) {
+        const num = document.createElement('button');
+        num.type = 'button';
+        num.className = 'pager-btn pager-num';
+        num.textContent = String(i).padStart(2, '0');
+        num.setAttribute('aria-label', `Page ${i} of ${pages}`);
+        if (i === page) num.setAttribute('aria-current', 'page');
+        num.addEventListener('click', () => { if (i !== page) onPage(i); });
+        controls.append(num);
+      }
+
+      const next = document.createElement('button');
+      next.type = 'button';
+      next.className = 'pager-btn';
+      next.textContent = 'NEXT ›';
+      next.disabled = page >= pages;
+      next.setAttribute('aria-label', `Next page of ${label.toLowerCase()}`);
+      next.addEventListener('click', () => onPage(page + 1));
+      controls.append(next);
+    }
+
+    const toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.className = 'pager-btn pager-toggle';
+    toggle.textContent = showAll ? 'PAGINATE' : `VIEW ALL (${total})`;
+    toggle.addEventListener('click', onToggleAll);
+    controls.append(toggle);
+
+    container.replaceChildren(status, controls);
+  }
+
+  function keepSectionInView(section) {
+    if (!section) return;
+    const top = section.getBoundingClientRect().top;
+    if (top < 0) section.scrollIntoView({ behavior: motionAllowed() ? 'smooth' : 'auto', block: 'start' });
   }
 
   const tools = [
@@ -23,6 +89,7 @@
     ['HTML', 'html', 'development', 'Markup', '</>'],
     ['CSS', 'css', 'development', 'Styling', '#'],
     ['JavaScript', 'javascript', 'development', 'Language', 'JS'],
+    ['TypeScript', 'typescript', 'development', 'Language', 'TS'],
     ['React', 'react', 'development', 'UI library', 'Re'],
     ['PHP', 'php', 'development', 'Language', 'php'],
     ['Laravel', 'laravel', 'development', 'PHP framework', 'Lv'],
@@ -36,6 +103,9 @@
     ['C#', 'csharp', 'development', 'Language', 'C#'],
     ['Git', 'git', 'development', 'Version control', 'Git'],
     ['GitHub', 'github', 'development', 'Code hosting', 'GH'],
+    ['VS Code', 'vscode', 'development', 'Code editor', 'VS'],
+    ['Eclipse', 'eclipse', 'development', 'Java IDE', 'Ec'],
+    ['Vercel', 'vercel', 'development', 'Deployment', 'Vc'],
     ['Replit', 'replit', 'development', 'Cloud IDE', 'Re'],
     ['Docker', 'docker', 'development', 'Containers', 'Do'],
     ['Roblox Studio', 'robloxstudio', 'development', 'Game creation', 'RS'],
@@ -47,20 +117,41 @@
     ['Notion', 'notion', 'creative', 'Workspace & notes', 'No'],
     ['Claude', 'claude', 'ai', 'AI assistant', 'Cl'],
     ['ChatGPT', 'chatgpt', 'ai', 'AI assistant', 'AI'],
-    ['OpenAI', 'openai', 'ai', 'AI platform', 'OA'],
+    ['OpenCode', 'opencode', 'ai', 'AI coding', 'OC'],
     ['Gemini', 'gemini', 'ai', 'AI assistant', 'Ge'],
     ['Codex', 'chatgpt', 'ai', 'AI coding', 'Cx'],
     ['Claude Code', 'claude', 'ai', 'AI coding', 'CC'],
     ['Antigravity', 'antigravity', 'ai', 'AI coding', 'Ag'],
   ];
-  const monochromeIcons = new Set(['capcut', 'aseprite', 'claude', 'chatgpt', 'openai', 'notion', 'robloxstudio', 'github']);
+  const monochromeIcons = new Set(['capcut', 'aseprite', 'claude', 'chatgpt', 'opencode', 'notion', 'vercel', 'robloxstudio', 'github']);
   const gallery = document.querySelector('#tech-grid');
   const filters = [...document.querySelectorAll('[data-tool-filter]')];
+  const toolPager = document.querySelector('#tool-pager');
+  const stackSection = document.querySelector('#stack');
   if (gallery) {
+    const TOOL_PAGE_SIZE = 18;
+    let activeToolFilter = 'all';
+    let toolPage = 1;
+    let showAllTools = false;
+
     document.querySelectorAll('[data-tool-total]').forEach(total => { total.textContent = tools.length; });
     const toolCount = document.querySelector('#tool-count');
-    if (toolCount) toolCount.textContent = `${tools.length} tools`;
-    tools.forEach(([name, file, group, type, fallback]) => {
+    const groupCounts = tools.reduce((acc, [, , group]) => {
+      acc[group] = (acc[group] || 0) + 1;
+      return acc;
+    }, { all: tools.length });
+
+    filters.forEach(button => {
+      const key = button.dataset.toolFilter;
+      let badge = button.querySelector('span');
+      if (!badge) {
+        badge = document.createElement('span');
+        button.append(badge);
+      }
+      badge.textContent = String(groupCounts[key] || 0);
+    });
+
+    const tiles = tools.map(([name, file, group, type, fallback]) => {
       const tile = document.createElement('li');
       tile.className = 'tech-tile';
       tile.dataset.group = group;
@@ -71,8 +162,8 @@
       text.textContent = fallback;
       const image = document.createElement('img');
       image.alt = '';
-      image.width = 36;
-      image.height = 36;
+      image.width = 32;
+      image.height = 32;
       image.loading = 'lazy';
       if (monochromeIcons.has(file)) image.className = 'monochrome';
       image.addEventListener('load', () => icon.classList.add('has-icon'));
@@ -86,19 +177,62 @@
       meta.className = 'tech-type';
       meta.textContent = type;
       tile.append(icon, label, meta);
-      gallery.append(tile);
+      return tile;
     });
+    gallery.replaceChildren(...tiles);
+
+    function renderTools(animateItems = false) {
+      stopAnimations();
+      const matching = tiles.filter(tile => activeToolFilter === 'all' || tile.dataset.group === activeToolFilter);
+      const pages = Math.max(1, Math.ceil(matching.length / TOOL_PAGE_SIZE));
+      if (toolPage > pages) toolPage = pages;
+      const start = showAllTools ? 0 : (toolPage - 1) * TOOL_PAGE_SIZE;
+      const end = showAllTools ? matching.length : start + TOOL_PAGE_SIZE;
+      const visibleSet = new Set(matching.slice(start, end));
+
+      let shownIndex = 0;
+      tiles.forEach(tile => {
+        const show = visibleSet.has(tile);
+        tile.hidden = !show;
+        if (show && animateItems) enter(tile, shownIndex++);
+      });
+
+      if (toolCount) {
+        const total = matching.length;
+        const pageSuffix = !showAllTools && pages > 1 ? ` · page ${toolPage}/${pages}` : '';
+        toolCount.textContent = `${total} ${total === 1 ? 'tool' : 'tools'}${pageSuffix}`;
+      }
+
+      renderPager(toolPager, {
+        total: matching.length,
+        page: toolPage,
+        pageSize: TOOL_PAGE_SIZE,
+        showAll: showAllTools,
+        label: 'TOOLS',
+        onPage: nextPage => {
+          toolPage = nextPage;
+          renderTools(true);
+          keepSectionInView(stackSection);
+        },
+        onToggleAll: () => {
+          showAllTools = !showAllTools;
+          toolPage = 1;
+          renderTools(true);
+          if (!showAllTools) keepSectionInView(stackSection);
+        },
+      });
+    }
+
     filters.forEach(button => button.addEventListener('click', () => {
       if (button.getAttribute('aria-pressed') === 'true') return;
-      stopAnimations();
       filters.forEach(filter => filter.setAttribute('aria-pressed', String(filter === button)));
-      let count = 0;
-      [...gallery.children].forEach(tile => {
-        tile.hidden = button.dataset.toolFilter !== 'all' && tile.dataset.group !== button.dataset.toolFilter;
-        if (!tile.hidden) enter(tile, count++);
-      });
-      if (toolCount) toolCount.textContent = `${count} ${count === 1 ? 'tool' : 'tools'}`;
+      activeToolFilter = button.dataset.toolFilter;
+      toolPage = 1;
+      showAllTools = false;
+      renderTools(true);
     }));
+
+    renderTools(false);
   }
 
   function mediaUrl(value) {
@@ -159,10 +293,15 @@
     if (videos.length) showVideo(videos[0]);
   }
 
-  // Certifications gallery and accessible lightbox modal.
+  // Certifications gallery, pagination for future growth, and accessible lightbox modal.
   const certGrid = document.querySelector('#certificate-grid');
   const certDialog = document.querySelector('.certificate-dialog');
+  const certPager = document.querySelector('#certificate-pager');
+  const certSection = document.querySelector('#certificates');
   if (certGrid && certDialog) {
+    const CERT_PAGE_SIZE = 4;
+    let certPage = 1;
+    let showAllCerts = false;
     const certificates = Array.isArray(content.certificates) ? content.certificates.filter(cert => cert && typeof cert === 'object') : [];
     const certEmpty = document.querySelector('.certificates-empty');
     const certCount = document.querySelector('#certificate-count');
@@ -189,8 +328,7 @@
       const imageSrc = mediaUrl(cert.image);
 
       certDialog.querySelector('[data-cert-serial]').textContent = `CREDENTIAL / ${String(index + 1).padStart(2, '0')}`;
-      const typeEl = certDialog.querySelector('[data-cert-type]');
-      typeEl.textContent = credentialType;
+      certDialog.querySelector('[data-cert-type]').textContent = credentialType;
       const dateEl = certDialog.querySelector('[data-cert-date]');
       dateEl.textContent = date;
       dateEl.hidden = !date;
@@ -263,6 +401,36 @@
     });
     certGrid.replaceChildren(...cards);
 
+    function renderCerts(animateItems = false) {
+      const start = showAllCerts ? 0 : (certPage - 1) * CERT_PAGE_SIZE;
+      const end = showAllCerts ? cards.length : start + CERT_PAGE_SIZE;
+      let idx = 0;
+      cards.forEach((card, i) => {
+        const show = i >= start && i < end;
+        card.hidden = !show;
+        if (show && animateItems) enter(card, idx++);
+      });
+      renderPager(certPager, {
+        total: cards.length,
+        page: certPage,
+        pageSize: CERT_PAGE_SIZE,
+        showAll: showAllCerts,
+        label: 'CERTIFICATES',
+        onPage: nextPage => {
+          certPage = nextPage;
+          renderCerts(true);
+          keepSectionInView(certSection);
+        },
+        onToggleAll: () => {
+          showAllCerts = !showAllCerts;
+          certPage = 1;
+          renderCerts(true);
+          if (!showAllCerts) keepSectionInView(certSection);
+        },
+      });
+    }
+    renderCerts(false);
+
     certDialog.addEventListener('close', () => {
       document.body.classList.remove('certificate-dialog-open');
       if (previousFocus?.isConnected) previousFocus.focus({ preventScroll: true });
@@ -284,7 +452,7 @@
       const observer = new IntersectionObserver(entries => {
         if (!entries.some(entry => entry.isIntersecting)) return;
         observer.disconnect();
-        cards.forEach((card, idx) => enter(card, idx));
+        cards.filter(card => !card.hidden).forEach((card, idx) => enter(card, idx));
       }, { threshold: .12 });
       observer.observe(certGrid);
     }

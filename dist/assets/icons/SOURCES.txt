@@ -21,8 +21,8 @@ capcut.svg | https://raw.githubusercontent.com/LawnchairLauncher/lawnicons/devel
 
 License notices:
 - Devicon assets: MIT; see LICENSE-devicon.txt.
-- Simple Icons assets (aseprite.svg, claude.svg, robloxstudio.svg, facebook.svg, instagram.svg, discord.svg, github.svg, spotify.svg, notion.svg): CC0 1.0 Universal; see LICENSE-simple-icons.txt.
-- Lobe Icons assets (chatgpt.svg, OpenAI mark; openai.svg, framed OpenAI platform mark derived from Lobe Icons OpenAI path; gemini.svg, full-color mark; antigravity.svg, full-color mark): MIT; see LICENSE-lobe-icons.txt.
+- Simple Icons assets (aseprite.svg, claude.svg, robloxstudio.svg, facebook.svg, instagram.svg, discord.svg, github.svg, spotify.svg, notion.svg, vercel.svg): CC0 1.0 Universal; see LICENSE-simple-icons.txt.
+- Lobe Icons assets (chatgpt.svg, OpenAI mark; opencode.svg, OpenCode mark; gemini.svg, full-color mark; antigravity.svg, full-color mark): MIT; see LICENSE-lobe-icons.txt.
 - Lawnicons asset (capcut.svg): Apache 2.0; see LICENSE-lawnicons.txt.
 
 Modification: capcut.svg has an explicit viewBox="0 0 192 192" added to preserve responsive scaling. Its paths are unchanged.
@@ -50,10 +50,17 @@ Docker: docker.svg is a locally drawn container-whale illustration; no external 
 Additional toolkit icons:
 laravel.svg | https://raw.githubusercontent.com/devicons/devicon/master/icons/laravel/laravel-original.svg
 License: Devicon MIT; see LICENSE-devicon.txt.
+typescript.svg | https://raw.githubusercontent.com/devicons/devicon/master/icons/typescript/typescript-original.svg
+License: Devicon MIT; see LICENSE-devicon.txt.
+vscode.svg | https://raw.githubusercontent.com/devicons/devicon/master/icons/vscode/vscode-original.svg
+License: Devicon MIT; see LICENSE-devicon.txt.
+eclipse.svg | https://raw.githubusercontent.com/devicons/devicon/master/icons/eclipse/eclipse-original.svg
+License: Devicon MIT; see LICENSE-devicon.txt.
+vercel.svg | https://raw.githubusercontent.com/simple-icons/simple-icons/develop/icons/vercel.svg
+License: Simple Icons CC0 1.0 Universal; see LICENSE-simple-icons.txt.
 notion.svg | https://raw.githubusercontent.com/simple-icons/simple-icons/develop/icons/notion.svg
 License: Simple Icons CC0 1.0 Universal; see LICENSE-simple-icons.txt.
 antigravity.svg | https://raw.githubusercontent.com/lobehub/lobe-icons/master/packages/static-svg/icons/antigravity-color.svg
 License: Lobe Icons MIT; see LICENSE-lobe-icons.txt.
-openai.svg | Framed OpenAI platform icon derived from https://raw.githubusercontent.com/lobehub/lobe-icons/master/packages/static-svg/icons/openai.svg
+opencode.svg | https://raw.githubusercontent.com/lobehub/lobe-icons/master/packages/static-svg/icons/opencode.svg
 License: Lobe Icons MIT; see LICENSE-lobe-icons.txt.
-Modification: openai.svg frames the OpenAI knot inside a rounded platform border to distinguish the OpenAI platform tile from ChatGPT and Codex.
