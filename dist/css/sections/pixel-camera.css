@@ -43,6 +43,11 @@
   box-shadow: 0 0 9px #5ce0a8cc;
 }
 
+.pixel-cam-led.is-connecting {
+  background: #ffb838;
+  box-shadow: 0 0 9px #ffb838cc;
+}
+
 .pixel-cam-led.is-photo {
   background: var(--blue);
   box-shadow: 0 0 9px #72a7ffcc;
@@ -76,10 +81,24 @@
   box-shadow: inset 0 0 0 1px #080b10;
 }
 
+.pixel-camera-source {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: .001;
+  pointer-events: none;
+  z-index: 0;
+}
+
 .pixel-camera-canvas {
+  position: relative;
+  z-index: 1;
   display: block;
   width: 100%;
   height: 100%;
+  background: #0e131b;
   image-rendering: pixelated;
   image-rendering: crisp-edges;
   object-fit: cover;
@@ -94,7 +113,11 @@
     transparent 0 2px,
     rgba(6, 10, 18, .16) 2px 3px
   );
-  z-index: 1;
+  z-index: 2;
+}
+
+.pixel-camera-viewport .frame-corner {
+  z-index: 3;
 }
 
 .pixel-camera-flash {
@@ -103,7 +126,7 @@
   background: #f2f6ff;
   opacity: 0;
   pointer-events: none;
-  z-index: 4;
+  z-index: 6;
 }
 
 .pixel-camera-flash.is-flashing {
@@ -122,7 +145,7 @@
 .pixel-camera-standby {
   position: absolute;
   inset: 0;
-  z-index: 2;
+  z-index: 4;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -177,7 +200,7 @@
   left: 10px;
   right: 10px;
   bottom: 10px;
-  z-index: 3;
+  z-index: 5;
   display: flex;
   align-items: center;
   justify-content: space-between;

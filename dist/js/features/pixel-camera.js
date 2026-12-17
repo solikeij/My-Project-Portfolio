@@ -178,6 +178,115 @@
     image.src = dataUrl;
   }
 
+  async function requestCameraStream() {
+    const attempts = [
+      {
+        video: {
+          facingMode: { ideal: 'user' },
+          width: { ideal: 640 },
+          height: { ideal: 480 },
+        },
+        audio: false,
+      },
+      { video: true, audio: false },
+    ];
+
+    let lastError = null;
+    for (const constraints of attempts) {
+      try {
+        return await navigator.mediaDevices.getUserMedia(constraints);
+      } catch (error) {
+        lastError = error;
+        const shouldRetry =
+          error?.name === 'OverconstrainedError' ||
+          error?.name === 'ConstraintNotSatisfiedError' ||
+          error?.name === 'NotFoundError' ||
+          error?.name === 'AbortError';
+        if (!shouldRetry) throw error;
+      }
+    }
+
+    throw lastError || new Error('Camera unavailable');
+  }
+
+  function waitForVideoReady(video, timeoutMs = 4000) {
+    return new Promise((resolve, reject) => {
+      if (video.readyState >= 2 && video.videoWidth > 0 && video.videoHeight > 0) {
+        resolve();
+        return;
+      }
+
+      let settled = false;
+      let pollId = 0;
+
+      const cleanup = () => {
+        clearTimeout(timer);
+        cancelAnimationFrame(pollId);
+        video.removeEventListener('loadedmetadata', check);
+        video.removeEventListener('loadeddata', check);
+        video.removeEventListener('playing', check);
+        video.removeEventListener('resize', check);
+        video.removeEventListener('error', fail);
+      };
+
+      const done = () => {
+        if (settled) return;
+        settled = true;
+        cleanup();
+        resolve();
+      };
+
+      const fail = () => {
+        if (settled) return;
+        settled = true;
+        cleanup();
+        reject(new Error('Video stream failed to decode'));
+      };
+
+      const check = () => {
+        if (video.readyState >= 2 && video.videoWidth > 0 && video.videoHeight > 0) {
+          done();
+          return true;
+        }
+        return false;
+      };
+
+      const poll = () => {
+        if (settled || check()) return;
+        pollId = requestAnimationFrame(poll);
+      };
+
+      const timer = setTimeout(() => {
+        if (video.videoWidth > 0 && video.videoHeight > 0) done();
+        else fail();
+      }, timeoutMs);
+
+      video.addEventListener('loadedmetadata', check);
+      video.addEventListener('loadeddata', check);
+      video.addEventListener('playing', check);
+      video.addEventListener('resize', check);
+      video.addEventListener('error', fail);
+      pollId = requestAnimationFrame(poll);
+    });
+  }
+
+  function describeCameraError(error) {
+    const name = error?.name || '';
+    if (name === 'NotAllowedError' || name === 'PermissionDeniedError') {
+      return 'Camera permission was blocked. Allow camera access in your browser address bar, or click LOAD PHOTO.';
+    }
+    if (name === 'NotFoundError' || name === 'DevicesNotFoundError') {
+      return 'No webcam was detected on this device. Click LOAD PHOTO to pixelate an image instead.';
+    }
+    if (name === 'NotReadableError' || name === 'TrackStartError') {
+      return 'Your camera is busy in another app or tab. Close the other camera app and try again.';
+    }
+    if (name === 'SecurityError') {
+      return 'Camera access is blocked by browser security or iframe permissions. Open the site directly over HTTPS or localhost.';
+    }
+    return `Unable to start the camera${name ? ` (${name})` : ''}. You can also click LOAD PHOTO.`;
+  }
+
   function init() {
     const { dom, storage, motion } = Keij.core;
     const { palettes, pixelResolutions, bayer4x4 } = Keij.data.cameraPalettes;
@@ -236,7 +345,7 @@
       .filter(shot => shot && typeof shot.dataUrl === 'string' && shot.dataUrl.startsWith('data:image/'))
       .slice(0, MAX_SAVED_SHOTS);
 
-    // Runtime state: 'standby' | 'live' | 'photo' | 'preview'
+    // Runtime state: 'standby' | 'connecting' | 'live' | 'photo' | 'preview'
     let mode = 'standby';
     let mediaStream = null;
     let uploadedImage = null;
@@ -245,6 +354,7 @@
     let renderFrameId = 0;
     let standbyPhase = 0;
     let lastStandbyTick = 0;
+    let isStarting = false;
 
     const getActivePalette = () => palettes.find(p => p.id === activeToneId) || palettes[0];
     const getActiveResolution = () => pixelResolutions[resolutionIndex] || pixelResolutions[0];
@@ -283,6 +393,7 @@
     function updateStatusUI() {
       const palette = getActivePalette();
       const res = getActiveResolution();
+      const isConnecting = mode === 'connecting';
       const isLive = mode === 'live';
       const isPhoto = mode === 'photo';
       const isPreview = mode === 'preview';
@@ -293,7 +404,8 @@
       if (previewOverlay) previewOverlay.hidden = !isPreview;
 
       if (statusBadge) {
-        if (isLive) statusBadge.textContent = `LIVE // ${palette.label}`;
+        if (isConnecting) statusBadge.textContent = 'CONNECTING...';
+        else if (isLive) statusBadge.textContent = `LIVE // ${palette.label}`;
         else if (isPhoto) statusBadge.textContent = `PHOTO // ${palette.label}`;
         else if (isPreview) statusBadge.textContent = `SAVED // ${previewShot?.toneLabel || 'SHOT'}`;
         else statusBadge.textContent = `STANDBY // ${palette.label}`;
@@ -301,16 +413,24 @@
 
       if (statusLed) {
         statusLed.classList.toggle('is-live', isLive);
+        statusLed.classList.toggle('is-connecting', isConnecting);
         statusLed.classList.toggle('is-photo', isPhoto || isPreview);
       }
 
+      if (startBtn) {
+        startBtn.disabled = isConnecting;
+        const startLabel = startBtn.querySelector('span:first-child');
+        if (startLabel) startLabel.textContent = isConnecting ? 'CONNECTING...' : 'ENABLE CAMERA';
+      }
+
       if (powerBtn) {
-        powerBtn.textContent = isLive ? 'STOP CAM' : 'START CAM';
+        powerBtn.disabled = isConnecting;
+        powerBtn.textContent = isConnecting ? 'STARTING...' : isLive ? 'STOP CAM' : 'START CAM';
         powerBtn.setAttribute('aria-pressed', String(isLive));
       }
 
       if (captureBtn) {
-        captureBtn.disabled = isPreview;
+        captureBtn.disabled = isPreview || isConnecting;
         captureBtn.title = isLive || isPhoto
           ? 'Capture pixel-art snapshot to local storage'
           : 'Capture preview snapshot to local storage';
@@ -351,17 +471,23 @@
         return;
       }
 
-      if (mode === 'live' && video.readyState >= 2) {
-        drawSourceCover(
-          bufferCtx,
-          video,
-          video.videoWidth,
-          video.videoHeight,
-          width,
-          height,
-          mirrored
-        );
-        processAndPresentBuffer();
+      if (mode === 'live') {
+        if (video.readyState >= 2 && video.videoWidth > 0 && video.videoHeight > 0) {
+          try {
+            drawSourceCover(
+              bufferCtx,
+              video,
+              video.videoWidth,
+              video.videoHeight,
+              width,
+              height,
+              mirrored
+            );
+            processAndPresentBuffer();
+          } catch {
+            /* Skip transient frame decode errors without halting live playback. */
+          }
+        }
         return;
       }
 
@@ -415,15 +541,22 @@
         mediaStream.getTracks().forEach(track => track.stop());
         mediaStream = null;
       }
+      video.pause();
       video.srcObject = null;
     }
 
     async function startCamera() {
+      if (isStarting) return;
       setMessage('');
+
       if (!navigator.mediaDevices?.getUserMedia) {
         setMessage('Live camera access requires a secure browser context (localhost or HTTPS). You can still use LOAD PHOTO.', true);
         return;
       }
+
+      isStarting = true;
+      mode = 'connecting';
+      updateStatusUI();
 
       try {
         stopCameraStream();
@@ -431,35 +564,42 @@
         previewImage = null;
         uploadedImage = null;
 
-        mediaStream = await navigator.mediaDevices.getUserMedia({
-          video: {
-            facingMode: 'user',
-            width: { ideal: 640 },
-            height: { ideal: 400 },
-          },
-          audio: false,
+        const stream = await requestCameraStream();
+        mediaStream = stream;
+
+        const [videoTrack] = stream.getVideoTracks();
+        videoTrack?.addEventListener('ended', () => {
+          if (mediaStream === stream) {
+            stopCamera();
+            setMessage('Camera stream ended. Click START CAM to reconnect.');
+          }
         });
 
-        video.srcObject = mediaStream;
-        await video.play();
+        video.muted = true;
+        video.playsInline = true;
+        video.autoplay = true;
+        video.setAttribute('muted', '');
+        video.setAttribute('playsinline', '');
+        video.srcObject = stream;
+
+        const readyPromise = waitForVideoReady(video);
+        const playResult = video.play();
+        if (playResult && typeof playResult.then === 'function') {
+          await playResult;
+        }
+        await readyPromise;
 
         mode = 'live';
+        isStarting = false;
         updateStatusUI();
         startLoop();
       } catch (error) {
         stopCameraStream();
-        const denied = error?.name === 'NotAllowedError' || error?.name === 'PermissionDeniedError';
-        const missing = error?.name === 'NotFoundError' || error?.name === 'DevicesNotFoundError';
-        if (denied) {
-          setMessage('Camera permission was blocked. Allow camera access or click LOAD PHOTO to pixelate any image.', true);
-        } else if (missing) {
-          setMessage('No webcam detected on this device. Click LOAD PHOTO to pixelate an image instead.', true);
-        } else {
-          setMessage('Unable to start the camera right now. You can also try LOAD PHOTO.', true);
-        }
+        isStarting = false;
+        setMessage(describeCameraError(error), true);
         mode = 'standby';
         updateStatusUI();
-        renderSingleFrame();
+        startLoop();
       }
     }
 
